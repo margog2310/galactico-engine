@@ -1,0 +1,268 @@
+========================================================================
+MONTH 1 - GRAPHICS & ENGINE FOUNDATIONS
+========================================================================
+
+Goal:
+Build the foundations of a custom C++ game framework capable of:
+
+□ Rendering 3D objects
+□ Loading assets
+□ Managing scenes
+□ Handling entities/components
+□ Supporting future gameplay systems
+
+Time Budget:
+□ Monday - 2h
+□ Tuesday - 2h
+□ Wednesday - 2h
+□ Thursday - 2h
+□ Saturday - 4h
+□ Sunday - 4h
+
+Total: ~16h/week
+
+========================================================================
+WEEK 1 - OPENGL FUNDAMENTALS
+========================================================================
+
+GOAL:
+□ Setup OpenGL project
+□ Learn rendering pipeline
+□ Render rotating textured cube
+
+MONDAY
+□ Create Git repository
+□ Create CMake project
+□ Install GLFW
+□ Install GLAD
+□ Create window
+
+TUESDAY
+□ Learn VAOs
+□ Learn VBOs
+□ Render first triangle
+
+WEDNESDAY
+□ Learn shaders
+□ Create vertex shader
+□ Create fragment shader
+□ Change triangle colours
+
+THURSDAY
+□ Learn textures
+□ Load image file
+□ Apply texture to geometry
+
+SATURDAY
+□ Learn transformations
+□ Build textured cube
+□ Apply scaling
+□ Apply rotation
+
+SUNDAY
+□ Learn coordinate systems
+□ Create Shader class
+□ Create Texture class
+□ Create Renderer class
+□ Cleanup project structure
+
+WEEK 1 DELIVERABLE
+
+□ Textured rotating cube
+□ Clean GitHub repository
+□ Renderer class
+□ Shader system
+
+========================================================================
+WEEK 2 - MATHS & CAMERA
+========================================================================
+
+GOAL:
+□ Understand 3D transformations
+□ Create first-person camera
+□ Move around a 3D scene
+
+MONDAY
+□ Review vectors
+□ Implement Vector2
+□ Implement Vector3
+
+TUESDAY
+□ Study matrices
+□ Matrix multiplication
+□ Transformation matrices
+
+WEDNESDAY
+□ Learn model matrix
+□ Learn view matrix
+□ Learn projection matrix
+
+THURSDAY
+□ Create Camera class
+□ Create camera controls
+
+SATURDAY
+□ Implement WASD movement
+□ Implement mouse look
+□ Add movement speed controls
+□ Explore scene
+
+SUNDAY
+□ Create multiple cubes
+□ Spread objects through scene
+□ Add debug camera values
+□ Refactor math classes
+
+WEEK 2 DELIVERABLE
+
+□ First-person camera
+□ Flying around 3D environment
+□ Camera abstraction
+□ Math library foundations
+
+========================================================================
+WEEK 3 - MODEL LOADING & LIGHTING
+========================================================================
+
+GOAL:
+□ Render real 3D models
+□ Understand lighting basics
+□ Create asset pipeline
+
+MONDAY
+□ Install Assimp
+□ Test model importing
+
+TUESDAY
+□ Create Mesh class
+□ Create Model class
+
+WEDNESDAY
+□ Load first OBJ model
+□ Load textures from files
+
+THURSDAY
+□ Learn directional lighting
+□ Implement basic light source
+
+SATURDAY
+□ Add materials
+□ Add multiple models
+□ Test imported assets
+
+SUNDAY
+□ Create Resource Manager
+□ Cache model loading
+□ Organise assets folder
+□ Refactor rendering pipeline
+
+WEEK 3 DELIVERABLE
+
+□ Imported models working
+□ Basic lighting system
+□ Resource manager
+□ Asset pipeline
+
+========================================================================
+WEEK 4 - ENGINE ARCHITECTURE
+========================================================================
+
+GOAL:
+□ Stop writing tutorial-style code
+□ Begin building framework architecture
+
+MONDAY
+□ Create Entity class
+□ Create Scene class
+
+TUESDAY
+□ Create Component base
+□ Create TransformComponent
+
+WEDNESDAY
+□ Create MeshComponent
+□ Create CameraComponent
+
+THURSDAY
+□ Scene update loop
+□ Scene render loop
+
+SATURDAY
+□ Entity creation system
+□ Entity destruction system
+□ Scene management
+
+SUNDAY
+□ Major refactor
+□ Clean include structure
+□ Architecture cleanup
+□ Documentation update
+
+READING:
+
+□ Game Loop Pattern
+□ Update Method Pattern
+□ Component Pattern
+
+WEEK 4 DELIVERABLE
+
+□ Scene system
+□ Entity system
+□ Component architecture
+□ Foundation of ECS
+
+========================================================================
+MONTH 1 FINAL CHECKLIST
+========================================================================
+
+GRAPHICS
+
+□ Window creation
+□ OpenGL setup
+□ Shader compilation
+□ Texture loading
+□ Transformations
+□ 3D rendering
+□ Model loading
+□ Basic lighting
+
+MATHS
+
+□ Vectors
+□ Matrices
+□ Transformations
+□ Camera mathematics
+□ Coordinate systems
+
+ENGINE
+
+□ Renderer
+□ Shader class
+□ Texture class
+□ Resource Manager
+□ Scene system
+□ Entity system
+□ Component system
+
+GITHUB
+
+□ 40-50 commits
+□ Weekly README updates
+□ Screenshots
+□ Development log
+
+END OF MONTH RESULT
+
+You should have:
+
+□ A custom C++ renderer
+□ A camera system
+□ Asset loading
+□ Basic lighting
+□ Scene management
+□ Entity/component architecture
+
+At this point your project will already look more impressive than most
+junior game programming portfolios because it resembles the foundation
+of an actual engine rather than a collection of disconnected tutorials.
+========================================================================
