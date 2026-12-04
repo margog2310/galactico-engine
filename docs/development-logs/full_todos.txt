@@ -25,9 +25,9 @@ GOAL:
 
 MONDAY
 X Create Git repository
-□ Create CMake project
-□ Install GLFW
-□ Install GLAD
+X Create CMake project
+X Install GLFW
+X Install GLAD
 □ Create first window
 
 TUESDAY
