@@ -113,8 +113,8 @@ galactico-engine/
 
 ### Week 1
 - [X] Repository setup
-- [ ] GLFW
-- [ ] GLAD
+- [X] GLFW
+- [X] GLAD
 - [ ] First triangle
 - [ ] Shaders
 - [ ] Textures

@@ -23,7 +23,12 @@ target_include_directories(glad
 )
 
 add_executable(Galactico
-    source/main.cpp)
+    source/main.cpp
+    source/core/init.cpp
+    source/core/input.cpp)
+target_include_directories(Galactico
+    PRIVATE
+    ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(Galactico
     PRIVATE
     glfw

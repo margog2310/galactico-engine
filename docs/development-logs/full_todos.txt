@@ -19,7 +19,7 @@ WEEK 1 - OPENGL FUNDAMENTALS
 ========================================================================
 
 GOAL:
-□ Setup OpenGL project
+X Setup OpenGL project
 □ Learn rendering pipeline
 □ Render textured cube
 
@@ -28,7 +28,7 @@ X Create Git repository
 X Create CMake project
 X Install GLFW
 X Install GLAD
-□ Create first window
+X Create first window
 
 TUESDAY
 □ Learn VAOs
