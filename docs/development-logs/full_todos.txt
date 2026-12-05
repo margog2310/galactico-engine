@@ -41,9 +41,9 @@ X Create vertex shader
 X Create fragment shader
 
 THURSDAY
-□ Learn textures
-□ Load image file
-□ Render textured rectangle
+X Learn textures
+X Load image file
+x Render textured rectangle
 
 SATURDAY
 □ Learn transformations

@@ -49,9 +49,9 @@ X Create fragment shader
 X Change triangle colours
 
 THURSDAY
-□ Learn textures
-□ Load image file
-□ Apply texture to geometry
+x Learn textures
+x Load image file
+x Apply texture to geometry
 
 SATURDAY
 □ Learn transformations

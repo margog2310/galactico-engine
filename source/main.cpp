@@ -15,21 +15,19 @@ Shader shaderProgram;
 //     -0.5f,  0.5f, 0.0f   // top left 
 // };
 float vertices[] = {
-    // positions          // colours
-    // 0 - bottom right
-     0.5f, -0.5f, 0.0f,   1.0f, 0.0f, 0.0f,
-    // 1 - bottom left
-    -0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,
-    // 2 - top left
-    -0.5f,  0.5f, 0.0f,   0.0f, 0.0f, 1.0f,
-    // 3 - top right
-     0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f
+    // positions          // colors           // texture coords
+     0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,   // top right
+     0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,   // bottom right
+    -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,   // bottom left
+    -0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f    // top left 
 };
 unsigned int indices[] = {
     0, 1, 3,   // first triangle
     1, 2, 3    // second triangle
 };  
 
+unsigned int texture_dirt;
+unsigned int texture_smiley;
 unsigned int VBO; // vertex buffer object
 unsigned int VAO; // vertex array object
 unsigned int EBO; // element buffer object
@@ -44,23 +42,77 @@ void generateBuffers()
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW); // populate buffer with vertices data
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
+    glEnableVertexAttribArray(2);
+}
+
+void generateTextures()
+{
+    glGenTextures(1, &texture_dirt);
+    glBindTexture(GL_TEXTURE_2D, texture_dirt);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    int w1, h1, nrChannels1;
+    stbi_set_flip_vertically_on_load(true);
+    unsigned char *dataTex1 = stbi_load("../assets/dirt.png", &w1, &h1, &nrChannels1, 0);
+    GLenum format;
+    if (nrChannels1 == 1)
+        format = GL_RED;
+    else if (nrChannels1 == 3)
+        format = GL_RGB;
+    else if (nrChannels1 == 4)
+        format = GL_RGBA;
+    if (dataTex1)
+    {
+        glTexImage2D(GL_TEXTURE_2D, 0, format, w1, h1, 0, format, GL_UNSIGNED_BYTE, dataTex1);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    }
+    else
+    std::cout << "Failed to load texture. - dirt.png" << std::endl;
+    stbi_image_free(dataTex1);
+    glGenTextures(1, &texture_smiley);
+    glBindTexture(GL_TEXTURE_2D, texture_smiley);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    int w2, h2, nrChannels2;
+    unsigned char *dataTex2 = stbi_load("../assets/smiley.png", &w2, &h2, &nrChannels2, 0);
+    if (nrChannels2 == 1)
+        format = GL_RED;
+    else if (nrChannels2 == 3)
+        format = GL_RGB;
+    else if (nrChannels2 == 4)
+        format = GL_RGBA;
+    if (dataTex2)
+    {
+        glTexImage2D(GL_TEXTURE_2D, 0, format, w2, h2, 0, format, GL_UNSIGNED_BYTE, dataTex2);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    }
+    else
+    std::cout << "Failed to load texture. - smiley.png" << std::endl;
+    stbi_image_free(dataTex2);
+    shaderProgram.use();
+    shaderProgram.setInt("texture1", 0);
+    shaderProgram.setInt("texture2", 1);
 }
 
 void render()
 {
-    // change color every frame
     shaderProgram.use();
-    // float timeValue = glfwGetTime();
-    // float greenValue = (std::sin(timeValue) / 2.0f) + 0.5f;
-    // int vertexColorLocation = glGetUniformLocation(shaderProgram, "ourColor");
-    // glUniform4f(vertexColorLocation, 0.0f, greenValue, 0.0f, 1.0f);
-    glBindVertexArray(VAO);
     // glDrawArrays(GL_TRIANGLES, 0, 3);
     // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // wireframe mode
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, texture_dirt);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, texture_smiley);
+    glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 }
 
@@ -81,6 +133,7 @@ void init()
     initGlad();
     generateBuffers();
     shaderProgram = Shader("../shaders/vertex.shader", "../shaders/frag.shader");
+    generateTextures();
 }
 
 int main()
