@@ -115,7 +115,7 @@ galactico-engine/
 - [X] Repository setup
 - [X] GLFW
 - [X] GLAD
-- [ ] First triangle
+- [X] First triangle
 - [ ] Shaders
 - [ ] Textures
 - [ ] Rotating cube

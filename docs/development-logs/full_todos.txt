@@ -31,9 +31,9 @@ X Install GLAD
 X Create first window
 
 TUESDAY
-□ Learn VAOs
-□ Learn VBOs
-□ Render first triangle
+X Learn VAOs
+X Learn VBOs
+X Render first triangle
 
 WEDNESDAY
 □ Learn shaders
