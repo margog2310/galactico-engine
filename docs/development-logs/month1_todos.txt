@@ -43,10 +43,10 @@ X Learn VBOs
 X Render first triangle
 
 WEDNESDAY
-□ Learn shaders
-□ Create vertex shader
-□ Create fragment shader
-□ Change triangle colours
+X Learn shaders
+X Create vertex shader
+X Create fragment shader
+X Change triangle colours
 
 THURSDAY
 □ Learn textures
@@ -61,7 +61,7 @@ SATURDAY
 
 SUNDAY
 □ Learn coordinate systems
-□ Create Shader class
+X Create Shader class
 □ Create Texture class
 □ Create Renderer class
 □ Cleanup project structure

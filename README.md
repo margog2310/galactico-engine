@@ -25,11 +25,17 @@ Development will follow a 12-week roadmap focused on:
 
 ---
 
+## Current Features
+
+### Graphics
+- OpenGL renderer
+- Shader system
+
+---
+
 ## Planned Features
 
 ### Graphics
-- [ ] OpenGL renderer
-- [ ] Shader system
 - [ ] Texture loading
 - [ ] Model loading
 - [ ] Lighting
@@ -102,6 +108,7 @@ galactico-engine/
 ├── assets/
 ├── docs/
 ├── external/
+├── include/
 ├── shaders/
 ├── source/
 └── README.md
@@ -116,7 +123,7 @@ galactico-engine/
 - [X] GLFW
 - [X] GLAD
 - [X] First triangle
-- [ ] Shaders
+- [X] Shaders
 - [ ] Textures
 - [ ] Rotating cube
 

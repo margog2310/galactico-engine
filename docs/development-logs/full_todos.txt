@@ -36,9 +36,9 @@ X Learn VBOs
 X Render first triangle
 
 WEDNESDAY
-□ Learn shaders
-□ Create vertex shader
-□ Create fragment shader
+X Learn shaders
+X Create vertex shader
+X Create fragment shader
 
 THURSDAY
 □ Learn textures

@@ -1,17 +1,29 @@
 #include "galactico.hpp"
 
 GLFWwindow *win;
+Shader shaderProgram;
 
-// float vertices[] = {
-//     -0.5f, -0.5f, 0.0f,
+// float vertices[] = { // single triangle
 //      0.5f, -0.5f, 0.0f,
 //      0.0f,  0.5f, 0.0f
 // };
+// float vertices[] = { // two triangles/rectangle
+//     -0.5f, -0.5f, 0.0f,
+//      0.5f,  0.5f, 0.0f,  // top right
+//      0.5f, -0.5f, 0.0f,  // bottom right
+//     -0.5f, -0.5f, 0.0f,  // bottom left
+//     -0.5f,  0.5f, 0.0f   // top left 
+// };
 float vertices[] = {
-     0.5f,  0.5f, 0.0f,  // top right
-     0.5f, -0.5f, 0.0f,  // bottom right
-    -0.5f, -0.5f, 0.0f,  // bottom left
-    -0.5f,  0.5f, 0.0f   // top left 
+    // positions          // colours
+    // 0 - bottom right
+     0.5f, -0.5f, 0.0f,   1.0f, 0.0f, 0.0f,
+    // 1 - bottom left
+    -0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,
+    // 2 - top left
+    -0.5f,  0.5f, 0.0f,   0.0f, 0.0f, 1.0f,
+    // 3 - top right
+     0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f
 };
 unsigned int indices[] = {
     0, 1, 3,   // first triangle
@@ -21,51 +33,6 @@ unsigned int indices[] = {
 unsigned int VBO; // vertex buffer object
 unsigned int VAO; // vertex array object
 unsigned int EBO; // element buffer object
-unsigned int vertexShader;
-unsigned int fragShader;
-unsigned int shaderProgram;
-
-void createShaders()
-{
-    vertexShader = glCreateShader(GL_VERTEX_SHADER);
-    fragShader = glCreateShader(GL_FRAGMENT_SHADER);
-    std::ifstream vertexFile("./shaders/vertex.shader");
-    std::ifstream fragFile("./shaders/frag.shader");
-    std::string vertexShaderSource{std::istreambuf_iterator<char>(vertexFile),
-                                    std::istreambuf_iterator<char>()};
-    const char *vertexSource = vertexShaderSource.c_str();
-    std::string fragShaderSource{std::istreambuf_iterator<char>(fragFile),
-                                  std::istreambuf_iterator<char>()};
-    const char *fragSource = fragShaderSource.c_str();
-    glShaderSource(vertexShader, 1, &vertexSource, NULL); // attach shader source code to shader obj
-    glShaderSource(fragShader, 1, &fragSource, NULL);
-    glCompileShader(vertexShader);
-    glCompileShader(fragShader);
-    int  success;
-    char infoLog[100000];
-    glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
-    if(!success) // check if vertex shader comp is successful
-    {
-        glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
-    }
-    glGetShaderiv(fragShader, GL_COMPILE_STATUS, &success);
-    if (!success)
-    {
-        glGetShaderInfoLog(fragShader, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
-    }
-    shaderProgram = glCreateProgram();
-    glAttachShader(shaderProgram, vertexShader);
-    glAttachShader(shaderProgram, fragShader);
-    glLinkProgram(shaderProgram);
-    glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
-    if(!success) 
-    {
-        glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
-    }
-}
 
 void generateBuffers()
 {
@@ -77,13 +44,20 @@ void generateBuffers()
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW); // populate buffer with vertices data
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
 }
 
 void render()
 {
-    glUseProgram(shaderProgram);
+    // change color every frame
+    shaderProgram.use();
+    // float timeValue = glfwGetTime();
+    // float greenValue = (std::sin(timeValue) / 2.0f) + 0.5f;
+    // int vertexColorLocation = glGetUniformLocation(shaderProgram, "ourColor");
+    // glUniform4f(vertexColorLocation, 0.0f, greenValue, 0.0f, 1.0f);
     glBindVertexArray(VAO);
     // glDrawArrays(GL_TRIANGLES, 0, 3);
     // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // wireframe mode
@@ -92,9 +66,9 @@ void render()
 
 void cleanup()
 {
-    glDeleteProgram(shaderProgram);
-    glDeleteShader(vertexShader);
-    glDeleteShader(fragShader);
+    glDeleteProgram(shaderProgram._ID);
+    glDeleteShader(shaderProgram._vertexShader);
+    glDeleteShader(shaderProgram._fragShader);
     glDeleteBuffers(1, &VBO);
     glDeleteVertexArrays(1, &VAO);
     glfwDestroyWindow(win);
@@ -106,7 +80,7 @@ void init()
     win = initWindow();
     initGlad();
     generateBuffers();
-    createShaders();
+    shaderProgram = Shader("../shaders/vertex.shader", "../shaders/frag.shader");
 }
 
 int main()

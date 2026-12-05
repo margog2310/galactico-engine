@@ -25,7 +25,8 @@ target_include_directories(glad
 add_executable(Galactico
     source/main.cpp
     source/core/init.cpp
-    source/core/input.cpp)
+    source/core/input.cpp
+    shaders/shader.cpp)
 target_include_directories(Galactico
     PRIVATE
     ${PROJECT_SOURCE_DIR}/include)
