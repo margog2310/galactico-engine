@@ -46,9 +46,9 @@ X Load image file
 x Render textured rectangle
 
 SATURDAY
-□ Learn transformations
-□ Build textured cube
-□ Apply rotation
+X Learn transformations
+X Build textured cube
+X Apply rotation
 
 SUNDAY
 □ Create Shader class
@@ -68,16 +68,16 @@ GOAL:
 □ Build camera system
 
 MONDAY
-□ Implement Vector2
-□ Implement Vector3
+X Implement Vector2
+X Implement Vector3
 
 TUESDAY
-□ Learn matrices
-□ Matrix multiplication
+X Learn matrices
+X Matrix multiplication
 
 WEDNESDAY
-□ Learn transformations
-□ Understand model/view/projection
+X Learn transformations
+X Understand model/view/projection
 
 THURSDAY
 □ Create Camera class

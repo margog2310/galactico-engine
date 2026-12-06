@@ -54,13 +54,13 @@ x Load image file
 x Apply texture to geometry
 
 SATURDAY
-□ Learn transformations
-□ Build textured cube
-□ Apply scaling
-□ Apply rotation
+X Learn transformations
+X Build textured cube
+X Apply scaling
+X Apply rotation
 
 SUNDAY
-□ Learn coordinate systems
+X Learn coordinate systems
 X Create Shader class
 □ Create Texture class
 □ Create Renderer class
@@ -68,7 +68,7 @@ X Create Shader class
 
 WEEK 1 DELIVERABLE
 
-□ Textured rotating cube
+X Textured rotating cube
 □ Clean GitHub repository
 □ Renderer class
 □ Shader system
@@ -78,24 +78,24 @@ WEEK 2 - MATHS & CAMERA
 ========================================================================
 
 GOAL:
-□ Understand 3D transformations
+X Understand 3D transformations
 □ Create first-person camera
 □ Move around a 3D scene
 
 MONDAY
-□ Review vectors
-□ Implement Vector2
-□ Implement Vector3
+X Review vectors
+X Implement Vector2
+X Implement Vector3
 
 TUESDAY
-□ Study matrices
-□ Matrix multiplication
-□ Transformation matrices
+X Study matrices
+X Matrix multiplication
+X Transformation matrices
 
 WEDNESDAY
-□ Learn model matrix
-□ Learn view matrix
-□ Learn projection matrix
+X Learn model matrix
+X Learn view matrix
+X Learn projection matrix
 
 THURSDAY
 □ Create Camera class

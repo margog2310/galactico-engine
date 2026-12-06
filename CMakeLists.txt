@@ -26,11 +26,15 @@ add_executable(Galactico
     source/main.cpp
     source/core/init.cpp
     source/core/input.cpp
+    source/core/transform.cpp
     source/graphics/textures/stb_image.cpp
     shaders/shader.cpp)
 target_include_directories(Galactico
     PRIVATE
     ${PROJECT_SOURCE_DIR}/include)
+target_include_directories(Galactico
+    PRIVATE
+    ${PROJECT_SOURCE_DIR}/external/glm)
 target_link_libraries(Galactico
     PRIVATE
     glfw

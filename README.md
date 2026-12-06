@@ -13,24 +13,22 @@ while providing the foundation for a small playable 3D game.
 
 🚧 Early Development
 
-The repository is currently being set up and no functionality has been implemented yet.
-
-Development will follow a 12-week roadmap focused on:
-
-- Graphics Programming
-- Engine Architecture
-- Gameplay Systems
-- Tools Development
-- Performance Optimisation
-
----
-
 ## Current Features
 
 ### Graphics
 - OpenGL renderer
 - Shader system
 - Texture loading
+
+---
+
+Development will be focused on:
+
+- Graphics Programming
+- Engine Architecture
+- Gameplay Systems
+- Tools Development
+- Performance Optimisation
 
 ---
 
@@ -65,7 +63,7 @@ Development will follow a 12-week roadmap focused on:
 ## Roadmap
 
 ### Month 1 - Graphics & Engine Foundations
-- [ ] OpenGL setup
+- [X] OpenGL setup
 - [ ] Camera system
 - [ ] Model loading
 - [ ] Lighting
@@ -92,6 +90,8 @@ Development will follow a 12-week roadmap focused on:
 - OpenGL
 - GLFW
 - GLAD
+- GLM
+- stb_image
 - CMake
 
 Planned:
@@ -125,7 +125,7 @@ galactico-engine/
 - [X] First triangle
 - [X] Shaders
 - [X] Textures
-- [ ] Rotating cube
+- [X] Rotating cube
 
 ---
 
