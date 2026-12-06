@@ -13,8 +13,8 @@ while providing the foundation for a small playable 3D game.
 
 ### Week 1 - Textured Cube
 
-![Week 1](Docs/Screenshots/week1cubes.png)
-![Week 1](Docs/Screenshots/week1cubes2.png)
+![Week 1](docs/screenshots/week1cubes.png)
+![Week 1](docs/screenshots/week1cubes2.png)
 
 ## Current Features
 
