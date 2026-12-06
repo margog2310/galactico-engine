@@ -11,7 +11,10 @@ while providing the foundation for a small playable 3D game.
 
 ## Project Status
 
-🚧 Early Development
+### Week 1 - Textured Cube
+
+![Week 1](Docs/Screenshots/week1cubes.png)
+![Week 1](Docs/Screenshots/week1cubes2.png)
 
 ## Current Features
 
@@ -118,16 +121,16 @@ galactico-engine/
 
 ## Development Log
 
-### Week 1
-- [X] Repository setup
-- [X] GLFW
-- [X] GLAD
-- [X] First triangle
-- [X] Shaders
-- [X] Textures
-- [X] Rotating cube
-
----
+### Week 2
+- [ ] Camera class
+- [ ] View matrix generation
+- [ ] Delta time
+- [ ] WASD movement
+- [ ] Mouse look
+- [ ] FPS camera
+- [ ] Camera vectors
+- [ ] Multiple cube scene
+- [ ] World navigation
 
 ## Learning Resources
 

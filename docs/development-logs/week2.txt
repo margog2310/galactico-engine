@@ -1,0 +1,116 @@
+========================================================================
+WEEK 2 - MATHS & CAMERA SYSTEMS
+========================================================================
+
+Goal:
+□ Understand transformations fully
+□ Build camera system
+□ Navigate a 3D world
+□ Continue engine refactoring
+
+========================================================================
+MONDAY
+========================================================================
+
+□ Complete LearnOpenGL Camera chapter
+□ Review Vector3 mathematics
+□ Review dot products
+□ Review cross products
+□ Understand camera position
+
+Deliverable:
+□ Explain how a camera works
+
+========================================================================
+TUESDAY
+========================================================================
+
+□ Create Camera class
+□ Add camera position
+□ Add camera front vector
+□ Add camera up vector
+□ Add view matrix generation
+
+Deliverable:
+□ Camera class compiles
+
+========================================================================
+WEDNESDAY
+========================================================================
+
+□ Implement WASD movement
+□ Add movement speed variable
+□ Add deltaTime support
+□ Frame-rate independent movement
+
+Deliverable:
+□ Move around scene
+
+========================================================================
+THURSDAY
+========================================================================
+
+□ Add mouse input
+□ Implement yaw
+□ Implement pitch
+□ Update front vector
+□ Limit pitch values
+
+Deliverable:
+□ Free-look camera
+
+========================================================================
+SATURDAY
+========================================================================
+
+□ Full FPS camera controls
+□ Tune sensitivity
+□ Tune movement speed
+□ Explore cube scene
+□ Debug movement issues
+
+Deliverable:
+□ Playable navigation
+
+========================================================================
+SUNDAY
+========================================================================
+
+□ Refactor Camera class
+□ Refactor Transform code
+□ Update README
+□ Take screenshot
+□ Write Week 2 dev log
+□ Push latest changes
+
+Deliverable:
+□ Clean camera system
+
+========================================================================
+END OF WEEK 2
+========================================================================
+
+Expected Features
+
+□ Camera Class
+□ WASD Movement
+□ Mouse Look
+□ Delta Time
+□ View Matrix Generation
+□ FPS Controls
+
+Stretch Goals
+
+□ Zoom/FOV controls
+□ Camera acceleration
+□ Orbit camera mode
+□ Camera debug UI
+
+Technology Learned
+
+□ GLM vectors
+□ GLM matrices
+□ View matrix maths
+□ Coordinate systems
+□ Camera architecture
+========================================================================
