@@ -1,116 +1,27 @@
-========================================================================
-WEEK 2 - MATHS & CAMERA SYSTEMS
-========================================================================
+GOAL:
+□ Load real assets
+□ Learn lighting basics
 
-Goal:
-X Understand transformations fully
-X Build camera system
-X Navigate a 3D world
-□ Continue engine refactoring
-
-========================================================================
 MONDAY
-========================================================================
+□ Setup Assimp
 
-X Complete LearnOpenGL Camera chapter
-X Review Vector3 mathematics
-X Review dot products
-X Review cross products
-X Understand camera position
-
-Deliverable:
-X Explain how a camera works
-
-========================================================================
 TUESDAY
-========================================================================
+□ Create Mesh class
 
-X Create Camera class
-X Add camera position
-X Add camera front vector
-X Add camera up vector
-X Add view matrix generation
-
-Deliverable:
-X Camera class compiles
-
-========================================================================
 WEDNESDAY
-========================================================================
+□ Create Model class
+□ Import OBJ model
 
-X Implement WASD movement
-X Add movement speed variable
-X Add deltaTime support
-X Frame-rate independent movement
-
-Deliverable:
-X Move around scene
-
-========================================================================
 THURSDAY
-========================================================================
+□ Learn directional lighting
 
-X Add mouse input
-X Implement yaw
-X Implement pitch
-X Update front vector
-X Limit pitch values
-
-Deliverable:
-X Free-look camera
-
-========================================================================
 SATURDAY
-========================================================================
+□ Add materials
+□ Add texture support
 
-X Full FPS camera controls
-X Tune sensitivity
-X Tune movement speed
-X Explore cube scene
-X Debug movement issues
-
-Deliverable:
-X Playable navigation
-
-========================================================================
 SUNDAY
-========================================================================
+□ Create ResourceManager
+□ Organise asset pipeline
 
-X Refactor Camera class
-X Refactor Transform code
-□ Update README
-□ Take screenshot
-□ Write Week 2 dev log
-□ Push latest changes
-
-Deliverable:
-□ Clean camera system
-
-========================================================================
-END OF WEEK 2
-========================================================================
-
-Expected Features
-
-X Camera Class
-X WASD Movement
-X Mouse Look
-X Delta Time
-X View Matrix Generation
-X FPS Controls
-
-Stretch Goals
-
-X Zoom/FOV controls
-X Camera acceleration
-X Orbit camera mode
-□ Camera debug UI
-
-Technology Learned
-
-X GLM vectors
-X GLM matrices
-X View matrix maths
-X Coordinate systems
-X Camera architecture
-========================================================================
+DELIVERABLE:
+□ Imported models with lighting

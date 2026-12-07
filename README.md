@@ -11,8 +11,9 @@ while providing the foundation for a small playable 3D game.
 
 ## Project Status
 
-### Week 1 - Textured Cube
+### Week 2 - Camera System
 
+![Week 2](docs/screenshots/week2camera_movements.gif)
 ![Week 1](docs/screenshots/week1cubes.png)
 ![Week 1](docs/screenshots/week1cubes2.png)
 
@@ -23,7 +24,7 @@ while providing the foundation for a small playable 3D game.
 - Shader system
 - Texture loading
 - Camera System
-- Full 3D Space Navigation
+- FPS Controls
 
 ---
 
@@ -124,15 +125,14 @@ galactico-engine/
 ## Development Log
 
 ### Week 2
-- [X] Camera class
-- [X] View matrix generation
-- [X] Delta time
-- [X] WASD movement
-- [X] Mouse look
-- [X] FPS camera
-- [X] Camera vectors
-- [X] Multiple cube scene
-- [X] World navigation
+- [ ] Setup Assimp
+- [ ] Create Mesh class
+- [ ] Create Model class
+- [ ] Import OBJ model
+- [ ] Learn directional lighting
+- [ ] Add materials and texture support
+- [ ] Create ResourceManager
+- [ ] Organise asset pipeline
 
 ## Learning Resources
 
