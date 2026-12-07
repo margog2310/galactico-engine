@@ -7,6 +7,10 @@
 #include <string>
 #include <iterator>
 #include <cmath>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+#include <memory>
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 #include "stb_image.h"
@@ -21,9 +25,9 @@ class Shader
     private:
         void checkCompileErrors(GLuint shader, std::string type);
     public:
-        unsigned int _ID;
-        unsigned int _vertexShader;
-        unsigned int _fragShader;
+        unsigned int _ID{0};
+        unsigned int _vertexShader{0};
+        unsigned int _fragShader{0};
     
         Shader() {};
         Shader(const char* vertexPath, const char* fragmentPath);
@@ -58,18 +62,28 @@ class Texture
 class Render
 {
     public:
+        unsigned int _VBO{0};
+        unsigned int _VAO{0};
+        unsigned int _EBO{0};
         Shader  _shaderProgram;
+        std::unordered_map<std::string, std::unique_ptr<Texture>> _textures;
+        glm::mat4 _model = glm::mat4(1.0f);
+        glm::mat4 _view = glm::mat4(1.0f);
+        glm::mat4 _projection = glm::mat4(1.0f);
 
         Render() {};
+        ~Render();
+        void initShaders();
+        void generateBuffers();
+        void generateTextures();
+        void transform();
+        void render();
 } ;
 
 // ---- INIT ---- //
 GLFWwindow* initWindow();
 int initGlad();
 void framebufferSizeCallback(GLFWwindow* win, int w, int h);
-
-// ---- RENDER ---- //
-void transform();
 
 // ---- INPUT ---- //
 void processInput(GLFWwindow* win);

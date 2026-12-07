@@ -10,6 +10,12 @@ Texture::Texture(const char *texturePath)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     stbi_set_flip_vertically_on_load(true);
     unsigned char *data = stbi_load(texturePath, &_w, &_h, &_nrChannels, 0);
+    if (!data)
+    {
+        std::cerr << "Failed to load texture: " << texturePath << '\n';
+        std::cerr << "Reason: " << stbi_failure_reason() << '\n';
+        return;
+    }
     switch(_nrChannels)
     {
         case 1:
@@ -22,14 +28,11 @@ Texture::Texture(const char *texturePath)
             _format = GL_RGBA;
             break ;
         default:
-            _format = GL_RGBA;
+            std::cerr << "Unsupported channel count: " << _nrChannels << '\n';
+            stbi_image_free(data);
+            return;
     };
-    if (data)
-    {
-        glTexImage2D(GL_TEXTURE_2D, 0, _format, _w, _h, 0, _format, GL_UNSIGNED_BYTE, data);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-        std::cout << "Failed to load texture. - dirt.png" << std::endl;
+    glTexImage2D(GL_TEXTURE_2D, 0, _format, _w, _h, 0, _format, GL_UNSIGNED_BYTE, data);
+    glGenerateMipmap(GL_TEXTURE_2D);
     stbi_image_free(data);
 }
