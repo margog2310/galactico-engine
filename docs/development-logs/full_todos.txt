@@ -64,8 +64,8 @@ WEEK 2 - MATHS & CAMERA
 ========================================================================
 
 GOAL:
-□ Understand 3D maths
-□ Build camera system
+X Understand 3D maths
+X Build camera system
 
 MONDAY
 X Implement Vector2

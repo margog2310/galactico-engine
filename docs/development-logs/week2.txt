@@ -76,8 +76,8 @@ X Playable navigation
 SUNDAY
 ========================================================================
 
-□ Refactor Camera class
-□ Refactor Transform code
+X Refactor Camera class
+X Refactor Transform code
 □ Update README
 □ Take screenshot
 □ Write Week 2 dev log
@@ -102,8 +102,8 @@ X FPS Controls
 Stretch Goals
 
 X Zoom/FOV controls
-□ Camera acceleration
-□ Orbit camera mode
+X Camera acceleration
+X Orbit camera mode
 □ Camera debug UI
 
 Technology Learned

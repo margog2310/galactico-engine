@@ -35,12 +35,6 @@ void Camera::scrollCallback(double offsetX, double offsetY)
 
 void Camera::update(Shader &shaderProgram)
 {
-    _view = glm::lookAt(_pos, _pos + _direction, _up);
-    _projection = glm::perspective(glm::radians(_fov), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
-    int viewLoc = glGetUniformLocation(shaderProgram._ID, "view");
-    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(_view));
-    int projectionLoc = glGetUniformLocation(shaderProgram._ID, "projection");
-    glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(_projection));
     float currentFrame = glfwGetTime();
     _deltaTime = currentFrame - _lastFrame;
     _lastFrame = currentFrame;
@@ -48,4 +42,10 @@ void Camera::update(Shader &shaderProgram)
     _direction.y = sin(glm::radians(_pitch));
     _direction.z = sin(glm::radians(_yaw)) * cos(glm::radians(_pitch));
     _direction = glm::normalize(_direction);
+    _view = glm::lookAt(_pos, _pos + _direction, _up);
+    _projection = glm::perspective(glm::radians(_fov), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
+    int viewLoc = glGetUniformLocation(shaderProgram._ID, "view");
+    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(_view));
+    int projectionLoc = glGetUniformLocation(shaderProgram._ID, "projection");
+    glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(_projection));
 }

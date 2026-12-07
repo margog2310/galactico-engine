@@ -67,8 +67,12 @@ class Camera
         glm::vec3 _pos = glm::vec3(0.0f, 0.0f, 3.0f);
         glm::vec3 _direction = glm::vec3(0.0f, 0.0f, -1.0f);
         glm::vec3 _up = glm::vec3(0.0f, 1.0f, 0.0f);
-        float _speed {0.0f};
+        glm::vec3 _velocity = glm::vec3(0.0f);
+        float _speed {2.5f};
+        float _acceleration {5.0f};
         float _deltaTime {0.0f};
+        float _maxSpeed {8.0f};
+        float _damping {4.0f}; // how quickly camera slows down
         float _lastFrame {0.0f};
         float _lastX {400};
         float _lastY {300};
@@ -77,7 +81,7 @@ class Camera
         float _fov {45.0f};
         bool _firstMouse {true};
 
-        Camera() {};
+        Camera() { _lastFrame = glfwGetTime(); };
         void update(Shader &shaderProgram);
         void mouseCallback(double xpos, double ypos);
         void scrollCallback(double offsetX, double offsetY);
