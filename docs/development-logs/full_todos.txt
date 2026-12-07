@@ -84,15 +84,15 @@ X Create Camera class
 
 SATURDAY
 X Implement WASD movement
-□ Implement mouse look
+X Implement mouse look
 
 SUNDAY
-□ Build test scene
-□ Add multiple cubes
-□ Refactor math classes
+X Build test scene
+X Add multiple cubes
+X Refactor math classes
 
 DELIVERABLE:
-□ First-person camera system
+X First-person camera system
 
 ========================================================================
 WEEK 3 - MODEL LOADING & LIGHTING

@@ -27,6 +27,7 @@ add_executable(Galactico
     source/core/init.cpp
     source/graphics/render.cpp
     source/graphics/camera.cpp
+    source/graphics/input.cpp
     source/graphics/textures/stb_image.cpp
     source/graphics/textures/texture.cpp
     shaders/shader.cpp)

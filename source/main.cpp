@@ -15,6 +15,7 @@ void init(Render &render)
     render.initShaders();
     render.generateBuffers();
     render.generateTextures();
+    glfwSetWindowUserPointer(win, &render._camera); // associates camera obj w win ptr
     glEnable(GL_DEPTH_TEST); 
 }
 

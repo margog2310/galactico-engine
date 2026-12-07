@@ -31,5 +31,8 @@ GLFWwindow* initWindow()
     }
     glfwMakeContextCurrent(win); // make context of win main context of curr thread
     glfwSetFramebufferSizeCallback(win, framebufferSizeCallback);
+    glfwSetCursorPosCallback(win, mouseCallbackUtil);
+    glfwSetScrollCallback(win, scrollCallbackUtil);
+    glfwSetInputMode(win, GLFW_CURSOR, GLFW_CURSOR_DISABLED); // cursor is invisible and stays within window
     return win;
 }

@@ -4,8 +4,8 @@ WEEK 2 - MATHS & CAMERA SYSTEMS
 
 Goal:
 X Understand transformations fully
-□ Build camera system
-□ Navigate a 3D world
+X Build camera system
+X Navigate a 3D world
 □ Continue engine refactoring
 
 ========================================================================
@@ -50,27 +50,27 @@ X Move around scene
 THURSDAY
 ========================================================================
 
-□ Add mouse input
-□ Implement yaw
-□ Implement pitch
-□ Update front vector
-□ Limit pitch values
+X Add mouse input
+X Implement yaw
+X Implement pitch
+X Update front vector
+X Limit pitch values
 
 Deliverable:
-□ Free-look camera
+X Free-look camera
 
 ========================================================================
 SATURDAY
 ========================================================================
 
-□ Full FPS camera controls
-□ Tune sensitivity
-□ Tune movement speed
-□ Explore cube scene
-□ Debug movement issues
+X Full FPS camera controls
+X Tune sensitivity
+X Tune movement speed
+X Explore cube scene
+X Debug movement issues
 
 Deliverable:
-□ Playable navigation
+X Playable navigation
 
 ========================================================================
 SUNDAY
@@ -92,25 +92,25 @@ END OF WEEK 2
 
 Expected Features
 
-□ Camera Class
-□ WASD Movement
-□ Mouse Look
-□ Delta Time
-□ View Matrix Generation
-□ FPS Controls
+X Camera Class
+X WASD Movement
+X Mouse Look
+X Delta Time
+X View Matrix Generation
+X FPS Controls
 
 Stretch Goals
 
-□ Zoom/FOV controls
+X Zoom/FOV controls
 □ Camera acceleration
 □ Orbit camera mode
 □ Camera debug UI
 
 Technology Learned
 
-□ GLM vectors
-□ GLM matrices
-□ View matrix maths
-□ Coordinate systems
-□ Camera architecture
+X GLM vectors
+X GLM matrices
+X View matrix maths
+X Coordinate systems
+X Camera architecture
 ========================================================================

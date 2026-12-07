@@ -58,7 +58,6 @@ class Texture
         Texture() {};
         Texture(const char *texturePath);
 } ;
-
 class Camera
 {
     public:
@@ -71,9 +70,17 @@ class Camera
         float _speed {0.0f};
         float _deltaTime {0.0f};
         float _lastFrame {0.0f};
+        float _lastX {400};
+        float _lastY {300};
+        float _yaw {-90.0f};
+        float _pitch {0.0f};
+        float _fov {45.0f};
+        bool _firstMouse {true};
 
         Camera() {};
         void update(Shader &shaderProgram);
+        void mouseCallback(double xpos, double ypos);
+        void scrollCallback(double offsetX, double offsetY);
 } ;
 class Render
 {
@@ -101,7 +108,8 @@ int initGlad();
 void framebufferSizeCallback(GLFWwindow* win, int w, int h);
 
 // ---- INPUT ---- //
-void processInput(GLFWwindow* win);
+void mouseCallbackUtil(GLFWwindow *win, double xpos, double ypos);
+void scrollCallbackUtil(GLFWwindow *win, double offsetX, double offsetY);
 
 // ---- EXIT ---- //
 void cleanup();

@@ -22,6 +22,8 @@ while providing the foundation for a small playable 3D game.
 - OpenGL renderer
 - Shader system
 - Texture loading
+- Camera System
+- Full 3D Space Navigation
 
 ---
 
@@ -67,7 +69,7 @@ Development will be focused on:
 
 ### Month 1 - Graphics & Engine Foundations
 - [X] OpenGL setup
-- [ ] Camera system
+- [X] Camera system
 - [ ] Model loading
 - [ ] Lighting
 - [ ] Engine architecture
@@ -126,11 +128,11 @@ galactico-engine/
 - [X] View matrix generation
 - [X] Delta time
 - [X] WASD movement
-- [ ] Mouse look
-- [ ] FPS camera
-- [ ] Camera vectors
-- [ ] Multiple cube scene
-- [ ] World navigation
+- [X] Mouse look
+- [X] FPS camera
+- [X] Camera vectors
+- [X] Multiple cube scene
+- [X] World navigation
 
 ## Learning Resources
 
