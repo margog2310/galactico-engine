@@ -1,5 +1,10 @@
 #include "galactico.hpp"
 
+glm::mat4 Camera::getViewMatrix()
+{
+    return glm::lookAt(_pos, _pos + _direction, _up);
+}
+
 void Camera::mouseCallback(double xpos, double ypos)
 {
     if (_firstMouse)
@@ -42,7 +47,7 @@ void Camera::update(Shader &shaderProgram)
     _direction.y = sin(glm::radians(_pitch));
     _direction.z = sin(glm::radians(_yaw)) * cos(glm::radians(_pitch));
     _direction = glm::normalize(_direction);
-    _view = glm::lookAt(_pos, _pos + _direction, _up);
+    _view = getViewMatrix();
     _projection = glm::perspective(glm::radians(_fov), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
     int viewLoc = glGetUniformLocation(shaderProgram._ID, "view");
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(_view));

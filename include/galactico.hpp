@@ -82,6 +82,7 @@ class Camera
         bool _firstMouse {true};
 
         Camera() { _lastFrame = glfwGetTime(); };
+        glm::mat4 getViewMatrix();
         void update(Shader &shaderProgram);
         void mouseCallback(double xpos, double ypos);
         void scrollCallback(double offsetX, double offsetY);
@@ -92,7 +93,10 @@ class Render
         unsigned int _VBO{0};
         unsigned int _VAO{0};
         unsigned int _EBO{0};
+        unsigned int _lightVAO{0};
+        glm::vec3 _lightPos {1.2f, 1.0f, 2.0f};
         Shader  _shaderProgram;
+        Shader  _lightShaderProgram;
         Camera  _camera;
         std::unordered_map<std::string, std::unique_ptr<Texture>> _textures;
 
@@ -102,6 +106,7 @@ class Render
         void generateBuffers();
         void generateTextures();
         void camera();
+        void light();
         void render();
         void processInput(GLFWwindow *win);
 } ;

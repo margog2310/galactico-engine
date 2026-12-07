@@ -125,6 +125,7 @@ galactico-engine/
 ## Development Log
 
 ### Week 2
+- [ ] Basic lighting
 - [ ] Setup Assimp
 - [ ] Create Mesh class
 - [ ] Create Model class
