@@ -3,7 +3,7 @@ WEEK 2 - MATHS & CAMERA SYSTEMS
 ========================================================================
 
 Goal:
-□ Understand transformations fully
+X Understand transformations fully
 □ Build camera system
 □ Navigate a 3D world
 □ Continue engine refactoring
@@ -12,39 +12,39 @@ Goal:
 MONDAY
 ========================================================================
 
-□ Complete LearnOpenGL Camera chapter
-□ Review Vector3 mathematics
-□ Review dot products
-□ Review cross products
-□ Understand camera position
+X Complete LearnOpenGL Camera chapter
+X Review Vector3 mathematics
+X Review dot products
+X Review cross products
+X Understand camera position
 
 Deliverable:
-□ Explain how a camera works
+X Explain how a camera works
 
 ========================================================================
 TUESDAY
 ========================================================================
 
-□ Create Camera class
-□ Add camera position
-□ Add camera front vector
-□ Add camera up vector
-□ Add view matrix generation
+X Create Camera class
+X Add camera position
+X Add camera front vector
+X Add camera up vector
+X Add view matrix generation
 
 Deliverable:
-□ Camera class compiles
+X Camera class compiles
 
 ========================================================================
 WEDNESDAY
 ========================================================================
 
-□ Implement WASD movement
-□ Add movement speed variable
-□ Add deltaTime support
-□ Frame-rate independent movement
+X Implement WASD movement
+X Add movement speed variable
+X Add deltaTime support
+X Frame-rate independent movement
 
 Deliverable:
-□ Move around scene
+X Move around scene
 
 ========================================================================
 THURSDAY

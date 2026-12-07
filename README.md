@@ -122,10 +122,10 @@ galactico-engine/
 ## Development Log
 
 ### Week 2
-- [ ] Camera class
-- [ ] View matrix generation
-- [ ] Delta time
-- [ ] WASD movement
+- [X] Camera class
+- [X] View matrix generation
+- [X] Delta time
+- [X] WASD movement
 - [ ] Mouse look
 - [ ] FPS camera
 - [ ] Camera vectors

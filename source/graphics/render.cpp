@@ -1,23 +1,5 @@
 #include "galactico.hpp"
 
-// float vertices[] = { // single triangle
-//      0.5f, -0.5f, 0.0f,
-//      0.0f,  0.5f, 0.0f
-// };
-// float vertices[] = { // two triangles/rectangle
-//     -0.5f, -0.5f, 0.0f,
-//      0.5f,  0.5f, 0.0f,  // top right
-//      0.5f, -0.5f, 0.0f,  // bottom right
-//     -0.5f, -0.5f, 0.0f,  // bottom left
-//     -0.5f,  0.5f, 0.0f   // top left 
-// };
-// float vertices[] = {
-//     // positions          // colors           // texture coords
-//     0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,   // top right
-//     0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,   // bottom right
-//     -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,   // bottom left
-//     -0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f    // top left 
-// };
 float vertices[] = { // cube
     -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
     0.5f, -0.5f, -0.5f,  1.0f, 0.0f,
@@ -81,7 +63,7 @@ glm::vec3 cubePositions[] = {
 void Render::initShaders()
 {
     _shaderProgram = Shader("../shaders/vertex.shader", "../shaders/frag.shader");
-    _projection = glm::perspective(glm::radians(45.0f), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
+    _camera._projection = glm::perspective(glm::radians(45.0f), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
 }
 
 void Render::generateBuffers()
@@ -111,18 +93,9 @@ void Render::generateTextures()
     _shaderProgram.setInt("smiley", 1);
 }
 
-void Render::transform()
+void Render::camera()
 {
-    //model = glm::rotate(model, glm::radians(-55.0f), glm::vec3(1.0f, 0.0f, 0.0f)); // transform to world coords
-    // model = glm::rotate(model, (float)glfwGetTime(), glm::vec3(0.5f, 1.0f, 0.0f));  
-    _view = glm::mat4(1.0f);
-    _view = glm::translate(_view, glm::vec3(0.0f, 0.0f, -3.0f));
-    // int modelLoc = glGetUniformLocation(shaderProgram._ID, "model");
-    // glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
-    int viewLoc = glGetUniformLocation(_shaderProgram._ID, "view");
-    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(_view));
-    int projectionLoc = glGetUniformLocation(_shaderProgram._ID, "projection");
-    glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(_projection));
+    _camera.update(_shaderProgram);
 }
 
 void Render::render()
@@ -135,17 +108,35 @@ void Render::render()
     glBindTexture(GL_TEXTURE_2D, _textures["smiley"]->_ID);
     _shaderProgram.use();
     // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
-    transform();
+    camera();
     glBindVertexArray(_VAO);
     for (int idx {0}; idx < 10; ++idx)
     {
-        _model = glm::mat4(1.0f);
-        _model = glm::translate(_model, cubePositions[idx]);
+        _camera._model = glm::mat4(1.0f);
+        _camera._model = glm::translate(_camera._model, cubePositions[idx]);
         float angle = glm::radians(5.0f * idx + 1) * glfwGetTime();
-        _model = glm::rotate(_model, angle, glm::vec3(1.0f, 0.3f, 0.5f));
-        _shaderProgram.setMat4("model", _model);
+        _camera._model = glm::rotate(_camera._model, angle, glm::vec3(1.0f, 0.3f, 0.5f));
+        _shaderProgram.setMat4("model", _camera._model);
         glDrawArrays(GL_TRIANGLES, 0, 36);
     }
+}
+
+void Render::processInput(GLFWwindow* win)
+{
+    _camera._speed = 2.5f * _camera._deltaTime;
+    if (glfwGetKey(win, GLFW_KEY_ESCAPE) == GLFW_PRESS) // esc > exits window
+    {
+        glfwSetWindowShouldClose(win, true);
+        cleanup();
+    }
+    if (glfwGetKey(win, GLFW_KEY_W) == GLFW_PRESS)
+        _camera._pos += _camera._speed * _camera._direction; // substract direction vector * speed to move forward/backwards
+    if (glfwGetKey(win, GLFW_KEY_S) == GLFW_PRESS)
+        _camera._pos -= _camera._speed * _camera._direction;
+    if (glfwGetKey(win, GLFW_KEY_A) == GLFW_PRESS) // use cross product to get x-axis and move left/right
+        _camera._pos -= glm::normalize(glm::cross(_camera._direction, _camera._up)) * _camera._speed;
+    if (glfwGetKey(win, GLFW_KEY_D) == GLFW_PRESS)
+        _camera._pos += glm::normalize(glm::cross(_camera._direction, _camera._up)) *_camera._speed;
 }
 
 Render::~Render()

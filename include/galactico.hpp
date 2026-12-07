@@ -59,6 +59,22 @@ class Texture
         Texture(const char *texturePath);
 } ;
 
+class Camera
+{
+    public:
+        glm::mat4 _model = glm::mat4(1.0f);
+        glm::mat4 _view = glm::mat4(1.0f);
+        glm::mat4 _projection = glm::mat4(1.0f);
+        glm::vec3 _pos = glm::vec3(0.0f, 0.0f, 3.0f);
+        glm::vec3 _direction = glm::vec3(0.0f, 0.0f, -1.0f);
+        glm::vec3 _up = glm::vec3(0.0f, 1.0f, 0.0f);
+        float _speed {0.0f};
+        float _deltaTime {0.0f};
+        float _lastFrame {0.0f};
+
+        Camera() {};
+        void update(Shader &shaderProgram);
+} ;
 class Render
 {
     public:
@@ -66,18 +82,17 @@ class Render
         unsigned int _VAO{0};
         unsigned int _EBO{0};
         Shader  _shaderProgram;
+        Camera  _camera;
         std::unordered_map<std::string, std::unique_ptr<Texture>> _textures;
-        glm::mat4 _model = glm::mat4(1.0f);
-        glm::mat4 _view = glm::mat4(1.0f);
-        glm::mat4 _projection = glm::mat4(1.0f);
 
         Render() {};
         ~Render();
         void initShaders();
         void generateBuffers();
         void generateTextures();
-        void transform();
+        void camera();
         void render();
+        void processInput(GLFWwindow *win);
 } ;
 
 // ---- INIT ---- //

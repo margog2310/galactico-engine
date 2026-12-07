@@ -25,8 +25,8 @@ target_include_directories(glad
 add_executable(Galactico
     source/main.cpp
     source/core/init.cpp
-    source/core/input.cpp
     source/graphics/render.cpp
+    source/graphics/camera.cpp
     source/graphics/textures/stb_image.cpp
     source/graphics/textures/texture.cpp
     shaders/shader.cpp)

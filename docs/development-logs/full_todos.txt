@@ -53,11 +53,11 @@ X Apply rotation
 SUNDAY
 X Create Shader class
 X Create Texture class
-□ Create Renderer class
-□ Refactor code
+X Create Renderer class
+X Refactor code
 
 DELIVERABLE:
-□ Textured rotating cube
+X Textured rotating cube
 
 ========================================================================
 WEEK 2 - MATHS & CAMERA
@@ -80,10 +80,10 @@ X Learn transformations
 X Understand model/view/projection
 
 THURSDAY
-□ Create Camera class
+X Create Camera class
 
 SATURDAY
-□ Implement WASD movement
+X Implement WASD movement
 □ Implement mouse look
 
 SUNDAY
