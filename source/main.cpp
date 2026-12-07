@@ -81,12 +81,10 @@ glm::vec3 cubePositions[] = {
     glm::vec3(-1.3f,  1.0f, -1.5f)  
 };
 
-unsigned int texture_dirt;
-unsigned int texture_smiley;
 unsigned int VBO; // vertex buffer object
 unsigned int VAO; // vertex array object
 unsigned int EBO; // element buffer object
-    
+
 void generateBuffers()
 {
     glGenBuffers(1, &VBO); // generate buffer id
@@ -107,65 +105,21 @@ void generateBuffers()
 
 void generateTextures()
 {
-    glGenTextures(1, &texture_dirt);
-    glBindTexture(GL_TEXTURE_2D, texture_dirt);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    int w1, h1, nrChannels1;
-    stbi_set_flip_vertically_on_load(true);
-    unsigned char *dataTex1 = stbi_load("../assets/dirt.png", &w1, &h1, &nrChannels1, 0);
-    GLenum format;
-    if (nrChannels1 == 1)
-        format = GL_RED;
-    else if (nrChannels1 == 3)
-        format = GL_RGB;
-    else if (nrChannels1 == 4)
-        format = GL_RGBA;
-    if (dataTex1)
-    {
-        glTexImage2D(GL_TEXTURE_2D, 0, format, w1, h1, 0, format, GL_UNSIGNED_BYTE, dataTex1);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-        std::cout << "Failed to load texture. - dirt.png" << std::endl;
-    stbi_image_free(dataTex1);
-    glGenTextures(1, &texture_smiley);
-    glBindTexture(GL_TEXTURE_2D, texture_smiley);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    int w2, h2, nrChannels2;
-    unsigned char *dataTex2 = stbi_load("../assets/smiley.png", &w2, &h2, &nrChannels2, 0);
-    if (nrChannels2 == 1)
-        format = GL_RED;
-    else if (nrChannels2 == 3)
-        format = GL_RGB;
-    else if (nrChannels2 == 4)
-        format = GL_RGBA;
-    if (dataTex2)
-    {
-        glTexImage2D(GL_TEXTURE_2D, 0, format, w2, h2, 0, format, GL_UNSIGNED_BYTE, dataTex2);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-        std::cout << "Failed to load texture. - smiley.png" << std::endl;
-    stbi_image_free(dataTex2);
     shaderProgram.use();
-    shaderProgram.setInt("texture1", 0);
-    shaderProgram.setInt("texture2", 1);
+    shaderProgram.setInt("dirt", 0);
+    shaderProgram.setInt("smiley", 1);
 }
 
 void render()
 {
+    Texture dirt("../assets/dirt.png");
+    Texture smiley("../assets/smiley.png");
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // wireframe mode
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, texture_dirt);
+    glBindTexture(GL_TEXTURE_2D, dirt._ID);
     glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, texture_smiley);
+    glBindTexture(GL_TEXTURE_2D, smiley._ID);
     shaderProgram.use();
     // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     transform();

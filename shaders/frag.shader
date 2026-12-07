@@ -5,12 +5,12 @@ in vec3 ourColor;
 in vec2 texCoord;
 
 //uniform vec4 ourColor;
-uniform sampler2D texture1;
-uniform sampler2D texture2;
+uniform sampler2D dirt;
+uniform sampler2D smiley;
 
 void main()
 {
     //FragColor = vec4(ourColor, 1.0);
     //FragColor = texture(ourTex, texCoord) * vec4(ourColor, 1.0);
-    FragColor = mix(texture(texture1, texCoord), texture(texture2, texCoord), 0.5);
+    FragColor = mix(texture(dirt, texCoord), texture(smiley, texCoord), 0.5);
 } 

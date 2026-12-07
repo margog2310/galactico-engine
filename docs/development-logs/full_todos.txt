@@ -20,8 +20,8 @@ WEEK 1 - OPENGL FUNDAMENTALS
 
 GOAL:
 X Setup OpenGL project
-□ Learn rendering pipeline
-□ Render textured cube
+X Learn rendering pipeline
+X Render textured cube
 
 MONDAY
 X Create Git repository
@@ -43,7 +43,7 @@ X Create fragment shader
 THURSDAY
 X Learn textures
 X Load image file
-x Render textured rectangle
+X Render textured rectangle
 
 SATURDAY
 X Learn transformations
@@ -51,8 +51,8 @@ X Build textured cube
 X Apply rotation
 
 SUNDAY
-□ Create Shader class
-□ Create Texture class
+X Create Shader class
+X Create Texture class
 □ Create Renderer class
 □ Refactor code
 

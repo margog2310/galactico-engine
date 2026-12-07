@@ -28,6 +28,7 @@ add_executable(Galactico
     source/core/input.cpp
     source/core/transform.cpp
     source/graphics/textures/stb_image.cpp
+    source/graphics/textures/texture.cpp
     shaders/shader.cpp)
 target_include_directories(Galactico
     PRIVATE

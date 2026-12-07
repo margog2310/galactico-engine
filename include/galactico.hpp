@@ -42,6 +42,27 @@ class Shader
         void setMat4(const std::string &name, const glm::mat4 &mat) const;
 } ;
 
+class Texture
+{
+    public:
+        unsigned int _ID;
+        int _w;
+        int _h;
+        int _nrChannels;
+        GLenum  _format;
+
+        Texture() {};
+        Texture(const char *texturePath);
+} ;
+
+class Render
+{
+    public:
+        Shader  _shaderProgram;
+
+        Render() {};
+} ;
+
 // ---- INIT ---- //
 GLFWwindow* initWindow();
 int initGlad();
