@@ -15,6 +15,7 @@ struct Material
 } ;
 struct Light
 {
+    vec3 direction;
     vec3 ambient;
     vec3 diffuse;
     vec3 specular;
@@ -31,7 +32,7 @@ in vec3 FragPos;
 // uniform sampler2D smiley;
 uniform vec3 objectColor;
 uniform vec3 lightColor;
-uniform vec3 lightPos;
+//uniform vec3 lightPos;
 uniform vec3 viewPos;
 uniform Material material;
 uniform Light light;
@@ -43,7 +44,7 @@ void main()
     //FragColor = mix(texture(dirt, texCoord), texture(smiley, texCoord), 0.5), 1.0;
     vec3 ambient = light.ambient * vec3(texture(material.diffuse, texCoord)); // ambient and diffuse are the same
     vec3 norm = normalize(Normal);
-    vec3 lightDir = normalize(lightPos - FragPos);
+    vec3 lightDir = normalize(-light.direction);
     float diff = max(dot(norm, lightDir), 0.0f);
     vec3 diffuse = light.diffuse * diff * vec3(texture(material.diffuse, texCoord));  
     vec3 viewDir = normalize(viewPos - FragPos);

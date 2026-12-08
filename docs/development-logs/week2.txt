@@ -22,7 +22,7 @@
 ---
 
 #### Wednesday
-- [ ] Complete Lighting Maps chapter
+- [X] Complete Lighting Maps chapter
 - [X] Reintroduce texture loading
 - [X] Add diffuse map support
 - [X] Apply textures to ambient and diffuse lighting
@@ -31,20 +31,20 @@
 ---
 
 #### Thursday
-- [ ] Add specular map support
-- [ ] Create separate diffuse/specular textures
-- [ ] Control reflective areas using texture maps
-- [ ] Debug texture sampling
-- [ ] Compare material-only vs texture-based lighting
+- [X] Add specular map support
+- [X] Create separate diffuse/specular textures
+- [X] Control reflective areas using texture maps
+- [X] Debug texture sampling
+- [X] Compare material-only vs texture-based lighting
 
 ---
 
 #### Saturday
 - [ ] Complete Light Casters chapter
-- [ ] Add directional light
-- [ ] Create sunlight-style lighting
-- [ ] Move light calculations into Light class
-- [ ] Experiment with light direction
+- [X] Add directional light
+- [X] Create sunlight-style lighting
+- [X] Move light calculations into Light class
+- [X] Experiment with light direction
 
 ---
 

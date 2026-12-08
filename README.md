@@ -128,7 +128,7 @@ galactico-engine/
 - [X] Colors
 - [X] Basic Lighting
 - [X] Materials
-- [ ] Lighting Maps
+- [X] Lighting Maps
 - [ ] Light Casters
 - [ ] Multiple Lights
 

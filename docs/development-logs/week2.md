@@ -28,6 +28,7 @@
 - Ambient, Diffuse and Specular Lighting
 - Using lighting properties to simulate different Materials
 - Lighting maps
+- Directional light
 
 --- 
 
