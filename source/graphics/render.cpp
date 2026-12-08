@@ -190,12 +190,15 @@ void Render::generateTextures()
     _shaderProgram.setInt("material.specular", _textures["specular_map"]->_regID);
     _shaderProgram.setInt("material.emission", _textures["emission_map"]->_regID);
     _shaderProgram.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
-    //_shaderProgram.setVec3("lightPos", _lightPos);
+    _shaderProgram.setVec3("light.position", _lightPos);
     _shaderProgram.setVec3("light.direction", -0.2f, -1.0f, -0.3f);
     _shaderProgram.setVec3("viewPos", _camera._pos);
     _shaderProgram.setVec3("light.ambient",  0.2f, 0.2f, 0.2f);
     _shaderProgram.setVec3("light.diffuse",  0.5f, 0.5f, 0.5f); // darken diffuse light a bit
-    _shaderProgram.setVec3("light.specular", 1.0f, 1.0f, 1.0f); 
+    _shaderProgram.setVec3("light.specular", 1.0f, 1.0f, 1.0f);
+    _shaderProgram.setFloat("light.constant", 1.0f);
+    _shaderProgram.setFloat("light.linear", 0.09f);
+    _shaderProgram.setFloat("light.quadratic", 0.032f); 
     // _shaderProgram.setVec3("light.ambient", 0.05f, 0.05f, 0.05f);
     // _shaderProgram.setVec3("light.diffuse", 0.15f, 0.15f, 0.15f);
     // _shaderProgram.setVec3("light.specular", 0.5f, 0.5f, 0.5f);
@@ -265,13 +268,13 @@ void Render::render()
         _shaderProgram.setMat4("model", _camera._model);
         glDrawArrays(GL_TRIANGLES, 0, 36);
     }
+    _lightShaderProgram.use();
     // _lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
     // _lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
-    // _lightShaderProgram.use();
     //_lightShaderProgram.setVec3("lightColor", lightColor);
-    // light();
-    // glBindVertexArray(_lightVAO);
-    // glDrawArrays(GL_TRIANGLES, 0, 36);
+    light();
+    glBindVertexArray(_lightVAO);
+    glDrawArrays(GL_TRIANGLES, 0, 36);
 }
 
 Render::~Render()

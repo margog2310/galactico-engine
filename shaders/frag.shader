@@ -15,10 +15,14 @@ struct Material
 } ;
 struct Light
 {
+    vec3 position;
     vec3 direction;
     vec3 ambient;
     vec3 diffuse;
     vec3 specular;
+    float constant;
+    float linear;
+    float quadratic;
 } ;
 out vec4 FragColor;
 
@@ -52,5 +56,11 @@ void main()
     float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
     vec3 specular = vec3(texture(material.specular, texCoord)) * spec * light.specular;
     vec3 emission = vec3(texture(material.emission, texCoord));  
+    float distance = length(light.position - FragPos);
+    float attenuation = 1.0f / (light.constant + light.linear * distance + light.quadratic * (distance * distance));
+    ambient *= attenuation;
+    diffuse *= attenuation;
+    specular *= attenuation;
+    emission *= attenuation;
     FragColor = vec4((ambient + diffuse + specular + emission), 1.0);
 } 
