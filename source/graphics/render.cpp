@@ -229,8 +229,8 @@ void Render::render()
     // _lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
     // _lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
     // _lightPos.z = 0.0f;
-    glm::vec3 target(0.0f, 0.0f, 0.0f);
-    glm::vec3 lightDirection = glm::normalize(target - _lightPos);
+    //glm::vec3 target(0.0f, 0.0f, 0.0f);
+    //glm::vec3 lightDirection = glm::normalize(target - _lightPos);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, _textures["diffuse_map"]->_ID);
     glActiveTexture(GL_TEXTURE1);
@@ -241,11 +241,12 @@ void Render::render()
     camera();
     _shaderProgram.setMat4("view", _camera._view);
     _shaderProgram.setMat4("projection", _camera._projection);
-    _shaderProgram.setVec3("light.position", _lightPos);
-    _shaderProgram.setVec3("light.direction", lightDirection);
-    // _shaderProgram.setVec3("light.position", _camera._pos); // flashlight
-    // _shaderProgram.setVec3("light.direction", _camera._direction);
-    _shaderProgram.setFloat("light.cutOff", glm::cos(glm::radians(30.5f)));
+    // _shaderProgram.setVec3("light.position", _lightPos);
+    // _shaderProgram.setVec3("light.direction", lightDirection);
+    _shaderProgram.setVec3("light.position", _camera._pos); // flashlight
+    _shaderProgram.setVec3("light.direction", _camera._direction);
+    _shaderProgram.setFloat("light.cutOff", glm::cos(glm::radians(12.5f)));
+    _shaderProgram.setFloat("light.outerCutOff", glm::cos(glm::radians(17.5f)));
     _shaderProgram.setFloat("material.shininess", 64.0f);
     // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     glBindVertexArray(_VAO);
@@ -271,11 +272,11 @@ void Render::render()
         _shaderProgram.setMat4("model", _camera._model);
         glDrawArrays(GL_TRIANGLES, 0, 36);
     }
-    _lightShaderProgram.use();
-    light();
+    // _lightShaderProgram.use();
+    // light();
     //_lightShaderProgram.setVec3("lightColor", lightColor);
-    glBindVertexArray(_lightVAO);
-    glDrawArrays(GL_TRIANGLES, 0, 36);
+    // glBindVertexArray(_lightVAO);
+    // glDrawArrays(GL_TRIANGLES, 0, 36);
 }
 
 Render::~Render()

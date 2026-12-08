@@ -129,7 +129,7 @@ galactico-engine/
 - [X] Basic Lighting
 - [X] Materials
 - [X] Lighting Maps
-- [ ] Light Casters
+- [X] Light Casters
 - [ ] Multiple Lights
 
 ### Engine Progress
@@ -138,7 +138,7 @@ galactico-engine/
 - [X] Light source rendering
 - [X] Material system
 - [X] Light system
-- [ ] Texture management improvements
+- [X] Texture management improvements
 
 ---
 

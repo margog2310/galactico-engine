@@ -40,7 +40,7 @@
 ---
 
 #### Saturday
-- [ ] Complete Light Casters chapter
+- [X] Complete Light Casters chapter
 - [X] Add directional light
 - [X] Create sunlight-style lighting
 - [X] Move light calculations into Light class
