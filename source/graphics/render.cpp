@@ -180,17 +180,24 @@ void Render::generateTextures()
 {
     // _textures["dirt"] = std::make_unique<Texture>("../assets/dirt.png"); // store on heap and transfer ownership avoiding copying
     // _textures["smiley"] = std::make_unique<Texture>("../assets/smiley.png");
-    _textures["woodbox"] = std::make_unique<Texture>("../assets/woodbox.png");
+    _textures["diffuse_map"] = std::make_unique<Texture>("../assets/diffuse_map.png");
+    _textures["specular_map"] = std::make_unique<Texture>("../assets/specular_map.png");
+    _textures["emission_map"] = std::make_unique<Texture>("../assets/emission_map.png");
     _shaderProgram.use();
     // _shaderProgram.setInt("dirt", 0);
     // _shaderProgram.setInt("smiley", 1);
-    _shaderProgram.setInt("woodbox", 0);
+    _shaderProgram.setInt("material.diffuse", _textures["diffuse_map"]->_regID);
+    _shaderProgram.setInt("material.specular", _textures["specular_map"]->_regID);
+    _shaderProgram.setInt("material.emission", _textures["emission_map"]->_regID);
     _shaderProgram.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
     _shaderProgram.setVec3("lightPos", _lightPos);
     _shaderProgram.setVec3("viewPos", _camera._pos);
-    _shaderProgram.setVec3("light.ambient",  0.2f, 0.2f, 0.2f);
-    _shaderProgram.setVec3("light.diffuse",  0.5f, 0.5f, 0.5f); // darken diffuse light a bit
-    _shaderProgram.setVec3("light.specular", 1.0f, 1.0f, 1.0f); 
+    // _shaderProgram.setVec3("light.ambient",  0.2f, 0.2f, 0.2f);
+    // _shaderProgram.setVec3("light.diffuse",  0.5f, 0.5f, 0.5f); // darken diffuse light a bit
+    // _shaderProgram.setVec3("light.specular", 1.0f, 1.0f, 1.0f); 
+    _shaderProgram.setVec3("light.ambient", 0.05f, 0.05f, 0.05f);
+    _shaderProgram.setVec3("light.diffuse", 0.15f, 0.15f, 0.15f);
+    _shaderProgram.setVec3("light.specular", 0.5f, 0.5f, 0.5f);
     // _shaderProgram.setVec3("material.ambient", 1.0f, 0.5f, 0.31f);
     // _shaderProgram.setVec3("material.diffuse", 1.0f, 0.5f, 0.31f);
     // _shaderProgram.setVec3("material.specular", 0.5f, 0.5f, 0.5f);
@@ -220,11 +227,12 @@ void Render::render()
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // wireframe mode
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, _textures["woodbox"]->_ID);
-    // glActiveTexture(GL_TEXTURE1);
-    // glBindTexture(GL_TEXTURE_2D, _textures["smiley"]->_ID);
+    glBindTexture(GL_TEXTURE_2D, _textures["diffuse_map"]->_ID);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, _textures["specular_map"]->_ID);
+    glActiveTexture(GL_TEXTURE2);
+    glBindTexture(GL_TEXTURE_2D, _textures["emission_map"]->_ID);
     _shaderProgram.use();
-    _shaderProgram.setInt("material.diffuse", 0.0f);
     camera();
     _shaderProgram.setMat4("view", _camera._view);
     _shaderProgram.setMat4("projection", _camera._projection);
@@ -233,9 +241,9 @@ void Render::render()
     // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     glBindVertexArray(_VAO);
     glm::vec3 lightColor{1.0f, 1.0f, 1.0f};
-    _shaderProgram.setVec3("material.diffuse", 0.55f, 0.27f, 0.08f);
-    _shaderProgram.setVec3("material.specular", 0.08f, 0.08f, 0.08f);
-    _shaderProgram.setFloat("material.shininess", 8.0f);
+    // _shaderProgram.setVec3("material.diffuse", 0.55f, 0.27f, 0.08f);
+    // _shaderProgram.setVec3("material.specular", 0.08f, 0.08f, 0.08f);
+    _shaderProgram.setFloat("material.shininess", 64.0f);
     for (int idx {0}; idx < 10; ++idx)
     {
         //_shaderProgram.setVec3("objectColor", colors[idx]);
@@ -246,10 +254,10 @@ void Render::render()
         // lightColor.x = sin(glfwGetTime() * 2.0f);
         // lightColor.y = sin(glfwGetTime() * 0.7f);
         // lightColor.z = sin(glfwGetTime() * 1.3f);
-        glm::vec3 diffuseColor = lightColor   * glm::vec3(0.5f); 
-        glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f); 
-        _shaderProgram.setVec3("light.ambient", ambientColor);
-        _shaderProgram.setVec3("light.diffuse", diffuseColor);
+        // glm::vec3 diffuseColor = lightColor   * glm::vec3(0.5f); 
+        // glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f); 
+        // _shaderProgram.setVec3("light.ambient", ambientColor);
+        // _shaderProgram.setVec3("light.diffuse", diffuseColor);
         _camera._model = glm::mat4(1.0f);
         _camera._model = glm::translate(_camera._model, cubePositions[idx]);
         float angle = glm::radians(5.0f * idx + 1) * glfwGetTime();
@@ -257,8 +265,8 @@ void Render::render()
         _shaderProgram.setMat4("model", _camera._model);
         glDrawArrays(GL_TRIANGLES, 0, 36);
     }
-    // _lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
-    // _lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
+    _lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
+    _lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
     _lightShaderProgram.use();
     //_lightShaderProgram.setVec3("lightColor", lightColor);
     light();

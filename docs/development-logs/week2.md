@@ -9,7 +9,7 @@
 - Implemented WASD movement
 - Basic Lighting
 - Material and Light structs
-- Lighting maps (Diffuse map)
+- Lighting maps
 
 ## Key Concepts Learned
 
@@ -44,7 +44,7 @@ Working Features:
 - Multi-Cube Rendering
 - Camera System
 - FPS controls
-- Basic Lighting
+- Lighting System
 
 Technology Used:
 

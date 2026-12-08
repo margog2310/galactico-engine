@@ -2,6 +2,8 @@
 
 Texture::Texture(const char *texturePath)
 {
+    
+    _regID = generateRegID();
     glGenTextures(1, &_ID);
     glBindTexture(GL_TEXTURE_2D, _ID);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
@@ -35,4 +37,10 @@ Texture::Texture(const char *texturePath)
     glTexImage2D(GL_TEXTURE_2D, 0, _format, _w, _h, 0, _format, GL_UNSIGNED_BYTE, data);
     glGenerateMipmap(GL_TEXTURE_2D);
     stbi_image_free(data);
+}
+
+int Texture::generateRegID()
+{
+    static int id {0};
+    return id++;
 }

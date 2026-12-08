@@ -29,7 +29,8 @@ int main()
     {
         render.processInput(win);
         // rendering
-        glClearColor(0.2f, 0.3f, 0.3f, 1.0f); // configure screen color (state - setting)
+        //glClearColor(0.2f, 0.3f, 0.3f, 1.0f); // configure screen color (state - setting)
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         render.render();
         glfwSwapBuffers(win); // swap colour buffer
         glfwPollEvents(); // check if any events triggered

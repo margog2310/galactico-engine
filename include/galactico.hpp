@@ -56,6 +56,7 @@ class Texture
 {
     public:
         unsigned int _ID;
+        int _regID;
         int _w;
         int _h;
         int _nrChannels;
@@ -63,6 +64,7 @@ class Texture
 
         Texture() {};
         Texture(const char *texturePath);
+        int generateRegID();
 } ;
 class Camera
 {
