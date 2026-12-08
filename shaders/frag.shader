@@ -17,6 +17,7 @@ struct Light
 {
     vec3 position;
     vec3 direction;
+    float cutOff;
     vec3 ambient;
     vec3 diffuse;
     vec3 specular;
@@ -46,21 +47,29 @@ void main()
     //FragColor = vec4(ourColor, 1.0);
     //FragColor = texture(ourTex, texCoord) * vec4(ourColor, 1.0);
     //FragColor = mix(texture(dirt, texCoord), texture(smiley, texCoord), 0.5), 1.0;
-    vec3 ambient = light.ambient * vec3(texture(material.diffuse, texCoord)); // ambient and diffuse are the same
     vec3 norm = normalize(Normal);
-    vec3 lightDir = normalize(-light.direction);
-    float diff = max(dot(norm, lightDir), 0.0f);
-    vec3 diffuse = light.diffuse * diff * vec3(texture(material.diffuse, texCoord));  
-    vec3 viewDir = normalize(viewPos - FragPos);
-    vec3 reflectDir = reflect(-lightDir, norm); // find reflection dir (opposite of lightDir)
-    float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
-    vec3 specular = vec3(texture(material.specular, texCoord)) * spec * light.specular;
-    vec3 emission = vec3(texture(material.emission, texCoord));  
+    vec3 lightDir = normalize(light.position - FragPos);
+    vec3 spotDir = normalize(-light.direction);
+    float theta = dot(lightDir, spotDir);
     float distance = length(light.position - FragPos);
     float attenuation = 1.0f / (light.constant + light.linear * distance + light.quadratic * (distance * distance));
-    ambient *= attenuation;
-    diffuse *= attenuation;
-    specular *= attenuation;
-    emission *= attenuation;
-    FragColor = vec4((ambient + diffuse + specular + emission), 1.0);
+    vec3 diffuseColor = vec3(texture(material.diffuse, texCoord));
+    vec3 specularColor = vec3(texture(material.specular, texCoord));
+    //vec3 emissionColor = vec3(texture(material.emission, texCoord));
+    vec3 ambient = light.ambient * diffuseColor; // ambient and diffuse are the same
+    vec3 diffuse = vec3(0.0f);  
+    vec3 specular = vec3(0.0f);
+    if (theta > light.cutOff)
+    {
+        float diff = max(dot(norm, lightDir), 0.0f);
+        diffuse = light.diffuse * diff * diffuseColor;  
+        vec3 viewDir = normalize(viewPos - FragPos);
+        vec3 reflectDir = reflect(-lightDir, norm); // find reflection dir (opposite of lightDir)
+        float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
+        specular = specularColor * spec * light.specular;
+        // ambient *= attenuation;
+        diffuse *= attenuation;
+        specular *= attenuation;
+    }
+    FragColor = vec4((ambient + diffuse + specular), 1.0);
 } 

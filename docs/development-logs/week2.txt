@@ -49,10 +49,10 @@
 ---
 
 #### Sunday
-- [ ] Add point light
-- [ ] Implement attenuation
-- [ ] Create moving light source
-- [ ] Refactor shader uniforms
+- [X] Add point light
+- [X] Implement attenuation
+- [X] Create moving light source
+- [X] Refactor shader uniforms
 - [ ] Update README
 - [ ] Take Week 2 screenshot
 - [ ] Write Week 2 dev log
@@ -61,24 +61,24 @@
 
 ### Week 2 Deliverables
 
-- [ ] Material system
-- [ ] Light system
-- [ ] Ambient lighting
-- [ ] Diffuse lighting
-- [ ] Specular lighting
-- [ ] Shininess control
-- [ ] Diffuse texture maps
-- [ ] Specular texture maps
-- [ ] Directional light
-- [ ] Point light
-- [ ] Light attenuation
+- [X] Material system
+- [X] Light system
+- [X] Ambient lighting
+- [X] Diffuse lighting
+- [X] Specular lighting
+- [X] Shininess control
+- [X] Diffuse texture maps
+- [X] Specular texture maps
+- [X] Directional light
+- [X] Point light
+- [X] Light attenuation
 
 ---
 
 ### Stretch Goals
 
-- [ ] Spotlight
-- [ ] Flashlight camera light
+- [X] Spotlight
+- [X] Flashlight camera light
 - [ ] Material manager
 - [ ] Light manager
 - [ ] Separate Shader, Material and Light systems
