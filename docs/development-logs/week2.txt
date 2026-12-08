@@ -2,22 +2,22 @@
 
 #### Monday
 - [ ] Complete Materials chapter
-- [ ] Create Material struct/class
-- [ ] Add ambient material properties
-- [ ] Add diffuse material properties
-- [ ] Add specular material properties
-- [ ] Add shininess parameter
-- [ ] Experiment with different material values
+- [X] Create Material struct/class
+- [X] Add ambient material properties
+- [X] Add diffuse material properties
+- [X] Add specular material properties
+- [X] Add shininess parameter
+- [X] Experiment with different material values
 
 ---
 
 #### Tuesday
-- [ ] Create Light struct/class
-- [ ] Refactor lighting uniforms
-- [ ] Move material values out of fragment shader
-- [ ] Support multiple object materials
-- [ ] Create material presets
-- [ ] Test gold, emerald, ruby and chrome materials
+- [X] Create Light struct/class
+- [X] Refactor lighting uniforms
+- [X] Move material values out of fragment shader
+- [X] Support multiple object materials
+- [X] Create material presets
+- [X] Test gold, emerald, ruby and chrome materials
 
 ---
 

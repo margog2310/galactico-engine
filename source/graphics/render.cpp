@@ -73,6 +73,79 @@ glm::vec3 colors[] = {
     glm::vec3(0.05f, 0.05f, 0.05f) // Dark Grey
 };
 
+Material materials[10] = {
+    // 1. Emerald
+    {
+        glm::vec3(0.0215f, 0.1745f, 0.0215f),
+        glm::vec3(0.07568f, 0.61424f, 0.07568f),
+        glm::vec3(0.633f, 0.727811f, 0.633f),
+        76.8f
+    },
+    // 2. Gold
+    {
+        glm::vec3(0.24725f, 0.1995f, 0.0745f),
+        glm::vec3(0.75164f, 0.60648f, 0.22648f),
+        glm::vec3(0.628281f, 0.555802f, 0.366065f),
+        51.2f
+    },
+    // 3. Silver
+    {
+        glm::vec3(0.19225f, 0.19225f, 0.19225f),
+        glm::vec3(0.50754f, 0.50754f, 0.50754f),
+        glm::vec3(0.508273f, 0.508273f, 0.508273f),
+        51.2f
+    },
+    // 4. Ruby
+    {
+        glm::vec3(0.1745f, 0.01175f, 0.01175f),
+        glm::vec3(0.61424f, 0.04136f, 0.04136f),
+        glm::vec3(0.727811f, 0.626959f, 0.626959f),
+        76.8f
+    },
+    // 5. Bronze
+    {
+        glm::vec3(0.2125f, 0.1275f, 0.054f),
+        glm::vec3(0.714f, 0.4284f, 0.18144f),
+        glm::vec3(0.393548f, 0.271906f, 0.166721f),
+        25.6f
+    },
+    // 6. Jade
+    {
+        glm::vec3(0.135f, 0.2225f, 0.1575f),
+        glm::vec3(0.54f, 0.89f, 0.63f),
+        glm::vec3(0.316228f, 0.316228f, 0.316228f),
+        12.8f
+    },
+    // 7. Obsidian
+    {
+        glm::vec3(0.05375f, 0.05f, 0.06625f),
+        glm::vec3(0.18275f, 0.17f, 0.22525f),
+        glm::vec3(0.332741f, 0.328634f, 0.346435f),
+        38.4f
+    },
+    // 8. Pearl
+    {
+        glm::vec3(0.25f, 0.20725f, 0.20725f),
+        glm::vec3(1.0f, 0.829f, 0.829f),
+        glm::vec3(0.296648f, 0.296648f, 0.296648f),
+        11.264f
+    },
+    // 9. Cyan Plastic
+    {
+        glm::vec3(0.0f, 0.1f, 0.06f),
+        glm::vec3(0.0f, 0.509803f, 0.509803f),
+        glm::vec3(0.501961f, 0.501961f, 0.501961f),
+        32.0f
+    },
+    // 10. Red Plastic
+    {
+        glm::vec3(0.3f, 0.0f, 0.0f),
+        glm::vec3(0.6f, 0.0f, 0.0f),
+        glm::vec3(0.8f, 0.6f, 0.6f),
+        32.0f
+    }
+};
+
 void Render::initShaders()
 {
     _shaderProgram = Shader("../shaders/vertex.shader", "../shaders/frag.shader");
@@ -112,6 +185,13 @@ void Render::generateTextures()
     _shaderProgram.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
     _shaderProgram.setVec3("lightPos", _lightPos);
     _shaderProgram.setVec3("viewPos", _camera._pos);
+    _shaderProgram.setVec3("light.ambient",  0.2f, 0.2f, 0.2f);
+    _shaderProgram.setVec3("light.diffuse",  0.5f, 0.5f, 0.5f); // darken diffuse light a bit
+    _shaderProgram.setVec3("light.specular", 1.0f, 1.0f, 1.0f); 
+    // _shaderProgram.setVec3("material.ambient", 1.0f, 0.5f, 0.31f);
+    // _shaderProgram.setVec3("material.diffuse", 1.0f, 0.5f, 0.31f);
+    // _shaderProgram.setVec3("material.specular", 0.5f, 0.5f, 0.5f);
+    // _shaderProgram.setFloat("material.shininess", 32.0f);
     _lightShaderProgram.use();
     _lightShaderProgram.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
 }
@@ -148,9 +228,21 @@ void Render::render()
     //_shaderProgram.setVec3("lightColor", _lightColor);
     // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     glBindVertexArray(_VAO);
+    glm::vec3 lightColor;
     for (int idx {0}; idx < 10; ++idx)
     {
         _shaderProgram.setVec3("objectColor", colors[idx]);
+        _shaderProgram.setVec3("material.ambient", materials[idx].ambient);
+        _shaderProgram.setVec3("material.diffuse", materials[idx].diffuse);
+        _shaderProgram.setVec3("material.specular", materials[idx].specular);
+        _shaderProgram.setFloat("material.shininess", materials[idx].shininess);
+        lightColor.x = sin(glfwGetTime() * 2.0f);
+        lightColor.y = sin(glfwGetTime() * 0.7f);
+        lightColor.z = sin(glfwGetTime() * 1.3f);
+        glm::vec3 diffuseColor = lightColor   * glm::vec3(0.5f); 
+        glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f); 
+        _shaderProgram.setVec3("light.ambient", ambientColor);
+        _shaderProgram.setVec3("light.diffuse", diffuseColor);
         _camera._model = glm::mat4(1.0f);
         _camera._model = glm::translate(_camera._model, cubePositions[idx]);
         float angle = glm::radians(5.0f * idx + 1) * glfwGetTime();
@@ -161,6 +253,7 @@ void Render::render()
     _lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
     _lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
     _lightShaderProgram.use();
+    _lightShaderProgram.setVec3("lightColor", lightColor);
     light();
     glBindVertexArray(_lightVAO);
     glDrawArrays(GL_TRIANGLES, 0, 36);
