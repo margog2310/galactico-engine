@@ -7,7 +7,7 @@
 - Created Camera class
 - Implemented FPS camera controls (look around and zoom)
 - Implemented WASD movement
-- 
+- Basic Lighting
 
 ## Key Concepts Learned
 
@@ -19,6 +19,11 @@
 - Delta time
 - Yaw and Pitch
 - Sensitivity and movement speed
+
+### Lighting
+
+- Phong Lighting Model
+- Ambient, Diffuse and Specular Lighting
 
 --- 
 
@@ -35,6 +40,7 @@ Working Features:
 - Multi-Cube Rendering
 - Camera System
 - FPS controls
+- Basic Lighting
 
 Technology Used:
 

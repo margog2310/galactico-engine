@@ -125,15 +125,22 @@ galactico-engine/
 ## Development Log
 
 ### Week 2
-- [ ] Basic lighting
-- [ ] Setup Assimp
-- [ ] Create Mesh class
-- [ ] Create Model class
-- [ ] Import OBJ model
-- [ ] Learn directional lighting
-- [ ] Add materials and texture support
-- [ ] Create ResourceManager
-- [ ] Organise asset pipeline
+- [x] Colors
+- [x] Basic Lighting
+- [ ] Materials
+- [ ] Lighting Maps
+- [ ] Light Casters
+- [ ] Multiple Lights
+
+### Engine Progress
+- [x] Shader system
+- [x] Camera system
+- [x] Light source rendering
+- [ ] Material system
+- [ ] Light system
+- [ ] Texture management improvements
+
+---
 
 ## Learning Resources
 

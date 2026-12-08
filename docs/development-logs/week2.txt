@@ -1,27 +1,94 @@
-GOAL:
-□ Load real assets
-□ Learn lighting basics
+### Week 2 - Materials & Advanced Lighting
 
-MONDAY
-□ Setup Assimp
+#### Monday
+- [ ] Complete Materials chapter
+- [ ] Create Material struct/class
+- [ ] Add ambient material properties
+- [ ] Add diffuse material properties
+- [ ] Add specular material properties
+- [ ] Add shininess parameter
+- [ ] Experiment with different material values
 
-TUESDAY
-□ Create Mesh class
+---
 
-WEDNESDAY
-□ Create Model class
-□ Import OBJ model
+#### Tuesday
+- [ ] Create Light struct/class
+- [ ] Refactor lighting uniforms
+- [ ] Move material values out of fragment shader
+- [ ] Support multiple object materials
+- [ ] Create material presets
+- [ ] Test gold, emerald, ruby and chrome materials
 
-THURSDAY
-□ Learn directional lighting
+---
 
-SATURDAY
-□ Add materials
-□ Add texture support
+#### Wednesday
+- [ ] Complete Lighting Maps chapter
+- [ ] Reintroduce texture loading
+- [ ] Add diffuse map support
+- [ ] Apply textures to ambient and diffuse lighting
+- [ ] Verify texture coordinates are correct
 
-SUNDAY
-□ Create ResourceManager
-□ Organise asset pipeline
+---
 
-DELIVERABLE:
-□ Imported models with lighting
+#### Thursday
+- [ ] Add specular map support
+- [ ] Create separate diffuse/specular textures
+- [ ] Control reflective areas using texture maps
+- [ ] Debug texture sampling
+- [ ] Compare material-only vs texture-based lighting
+
+---
+
+#### Saturday
+- [ ] Complete Light Casters chapter
+- [ ] Add directional light
+- [ ] Create sunlight-style lighting
+- [ ] Move light calculations into Light class
+- [ ] Experiment with light direction
+
+---
+
+#### Sunday
+- [ ] Add point light
+- [ ] Implement attenuation
+- [ ] Create moving light source
+- [ ] Refactor shader uniforms
+- [ ] Update README
+- [ ] Take Week 2 screenshot
+- [ ] Write Week 2 dev log
+
+---
+
+### Week 2 Deliverables
+
+- [ ] Material system
+- [ ] Light system
+- [ ] Ambient lighting
+- [ ] Diffuse lighting
+- [ ] Specular lighting
+- [ ] Shininess control
+- [ ] Diffuse texture maps
+- [ ] Specular texture maps
+- [ ] Directional light
+- [ ] Point light
+- [ ] Light attenuation
+
+---
+
+### Stretch Goals
+
+- [ ] Spotlight
+- [ ] Flashlight camera light
+- [ ] Material manager
+- [ ] Light manager
+- [ ] Separate Shader, Material and Light systems
+
+---
+
+### Week 2 Screenshot Goals
+
+- [ ] Multiple coloured materials
+- [ ] Visible diffuse shading
+- [ ] Visible specular highlights
+- [ ] Textured lit cubes
+- [ ] Moving point light
