@@ -125,19 +125,19 @@ galactico-engine/
 ## Development Log
 
 ### Week 2
-- [x] Colors
-- [x] Basic Lighting
-- [ ] Materials
+- [X] Colors
+- [X] Basic Lighting
+- [X] Materials
 - [ ] Lighting Maps
 - [ ] Light Casters
 - [ ] Multiple Lights
 
 ### Engine Progress
-- [x] Shader system
-- [x] Camera system
-- [x] Light source rendering
-- [ ] Material system
-- [ ] Light system
+- [X] Shader system
+- [X] Camera system
+- [X] Light source rendering
+- [X] Material system
+- [X] Light system
 - [ ] Texture management improvements
 
 ---

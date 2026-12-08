@@ -8,6 +8,8 @@
 - Implemented FPS camera controls (look around and zoom)
 - Implemented WASD movement
 - Basic Lighting
+- Material and Light structs
+- Lighting maps (Diffuse map)
 
 ## Key Concepts Learned
 
@@ -24,6 +26,8 @@
 
 - Phong Lighting Model
 - Ambient, Diffuse and Specular Lighting
+- Using lighting properties to simulate different Materials
+- Lighting maps
 
 --- 
 

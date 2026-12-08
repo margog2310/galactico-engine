@@ -1,7 +1,7 @@
 ### Week 2 - Materials & Advanced Lighting
 
 #### Monday
-- [ ] Complete Materials chapter
+- [X] Complete Materials chapter
 - [X] Create Material struct/class
 - [X] Add ambient material properties
 - [X] Add diffuse material properties
@@ -23,10 +23,10 @@
 
 #### Wednesday
 - [ ] Complete Lighting Maps chapter
-- [ ] Reintroduce texture loading
-- [ ] Add diffuse map support
-- [ ] Apply textures to ambient and diffuse lighting
-- [ ] Verify texture coordinates are correct
+- [X] Reintroduce texture loading
+- [X] Add diffuse map support
+- [X] Apply textures to ambient and diffuse lighting
+- [X] Verify texture coordinates are correct
 
 ---
 

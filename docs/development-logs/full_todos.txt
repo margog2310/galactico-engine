@@ -113,11 +113,11 @@ WEDNESDAY
 □ Import OBJ model
 
 THURSDAY
-□ Learn directional lighting
+X Learn directional lighting
 
 SATURDAY
-□ Add materials
-□ Add texture support
+X Add materials
+X Add texture support
 
 SUNDAY
 □ Create ResourceManager
