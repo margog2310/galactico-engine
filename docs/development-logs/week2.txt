@@ -79,9 +79,9 @@
 
 - [X] Spotlight
 - [X] Flashlight camera light
-- [ ] Material manager
-- [ ] Light manager
-- [ ] Separate Shader, Material and Light systems
+- [X] Material manager
+- [X] Light manager
+- [X] Separate Shader, Material and Light systems
 
 ---
 

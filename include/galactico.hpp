@@ -26,6 +26,20 @@ struct Material {
     glm::vec3 specular;
     float shininess;
 };
+
+struct Light {
+    glm::vec3 color;
+    glm::vec3 position;
+    glm::vec3 direction;
+    float cutOff;
+    float outerCutOff;
+    glm::vec3 ambient;
+    glm::vec3 diffuse;
+    glm::vec3 specular;
+    float constant;
+    float linear;
+    float quadratic;
+} ;
 class Shader
 {
     private:
@@ -102,10 +116,10 @@ class Render
         unsigned int _VAO{0};
         unsigned int _EBO{0};
         unsigned int _lightVAO{0};
-        glm::vec3 _lightPos {1.2f, 1.0f, 2.0f};
         Shader  _shaderProgram;
         Shader  _lightShaderProgram;
         Camera  _camera;
+        Light   _light;
         std::unordered_map<std::string, std::unique_ptr<Texture>> _textures;
 
         Render() {};

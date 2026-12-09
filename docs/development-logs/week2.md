@@ -7,9 +7,10 @@
 - Created Camera class
 - Implemented FPS camera controls (look around and zoom)
 - Implemented WASD movement
-- Basic Lighting
+- Basic Lighting System
 - Material and Light structs
 - Lighting maps
+- 
 
 ## Key Concepts Learned
 
@@ -29,6 +30,8 @@
 - Using lighting properties to simulate different Materials
 - Lighting maps
 - Directional light
+- Attenuation
+- Spotlight/Flashlight
 
 --- 
 

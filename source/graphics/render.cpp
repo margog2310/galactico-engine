@@ -178,32 +178,54 @@ void Render::generateBuffers()
 
 void Render::generateTextures()
 {
-    // _textures["dirt"] = std::make_unique<Texture>("../assets/dirt.png"); // store on heap and transfer ownership avoiding copying
-    // _textures["smiley"] = std::make_unique<Texture>("../assets/smiley.png");
+    Light flashlight {
+        glm::vec3(1.0f, 1.0f, 1.0f),
+        _camera._pos, // pos
+        _camera._direction, // dir
+        glm::cos(glm::radians(12.5f)), // cut off
+        glm::cos(glm::radians(17.5f)), // outer cut off
+        glm::vec3{0.15f, 0.15f, 0.15f}, // ambient
+        glm::vec3{1.0f, 1.0f, 1.0f}, // diffuse
+        glm::vec3{1.0f, 1.0f, 1.0f}, // specular
+        1.0f, // const
+        0.09f, // linear
+        0.032f // quad
+    };
+    Light spotlight {
+        glm::vec3(1.0f, 1.0f, 1.0f),       // color
+        glm::vec3{0.0f, 5.0f, 0.0f},       // pos
+        glm::vec3{0.0f, -1.0f, 0.0f},      // dir
+        glm::cos(glm::radians(20.0f)),     // cut off
+        glm::cos(glm::radians(27.5f)),     // outer cut off
+        glm::vec3{0.15f, 0.15f, 0.15f},    // ambient
+        glm::vec3{1.0f, 1.0f, 1.0f},       // diffuse
+        glm::vec3{1.0f, 1.0f, 1.0f},       // specular
+        1.0f,                              // const
+        0.09f,                             // linear
+        0.032f                             // quad
+    };
+
+    _light = flashlight;
+    _light = spotlight;
     _textures["diffuse_map"] = std::make_unique<Texture>("../assets/diffuse_map.png");
     _textures["specular_map"] = std::make_unique<Texture>("../assets/specular_map.png");
     _textures["emission_map"] = std::make_unique<Texture>("../assets/emission_map.png");
     _shaderProgram.use();
-    // _shaderProgram.setInt("dirt", 0);
-    // _shaderProgram.setInt("smiley", 1);
     _shaderProgram.setInt("material.diffuse", _textures["diffuse_map"]->_regID);
     _shaderProgram.setInt("material.specular", _textures["specular_map"]->_regID);
     _shaderProgram.setInt("material.emission", _textures["emission_map"]->_regID);
-    _shaderProgram.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
-    _shaderProgram.setVec3("light.position", _lightPos);
-    _shaderProgram.setVec3("light.direction", -0.2f, -1.0f, -0.3f);
+    _shaderProgram.setVec3("light.color", _light.color);
+    _shaderProgram.setVec3("light.position", _light.position);
+    _shaderProgram.setVec3("light.direction", _light.direction);
     _shaderProgram.setVec3("viewPos", _camera._pos);
-    // _shaderProgram.setVec3("light.ambient",  0.2f, 0.2f, 0.2f);
-    // _shaderProgram.setVec3("light.diffuse",  0.5f, 0.5f, 0.5f); // darken diffuse light a bit
-    // _shaderProgram.setVec3("light.specular", 1.0f, 1.0f, 1.0f);
-    _shaderProgram.setVec3("light.ambient", 0.15f, 0.15f, 0.15f);
-    _shaderProgram.setVec3("light.diffuse", 1.0f, 1.0f, 1.0f); // spotlight
-    _shaderProgram.setVec3("light.specular", 1.0f, 1.0f, 1.0f);
-    _shaderProgram.setFloat("light.constant", 1.0f);
-    _shaderProgram.setFloat("light.linear", 0.09f);
-    _shaderProgram.setFloat("light.quadratic", 0.032f); 
+    _shaderProgram.setVec3("light.ambient", _light.ambient);
+    _shaderProgram.setVec3("light.diffuse", _light.diffuse); // spotlight
+    _shaderProgram.setVec3("light.specular", _light.specular);
+    _shaderProgram.setFloat("light.constant", _light.constant);
+    _shaderProgram.setFloat("light.linear", _light.linear);
+    _shaderProgram.setFloat("light.quadratic", _light.quadratic); 
     _lightShaderProgram.use();
-    _lightShaderProgram.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
+    _lightShaderProgram.setVec3("lightColor", _light.color);
 }
 
 void Render::camera()
@@ -217,7 +239,7 @@ void Render::light()
     _lightShaderProgram.setMat4("projection", _camera._projection);
     _lightShaderProgram.setMat4("view", _camera._view);
     _camera._model = glm::mat4(1.0f);
-    _camera._model = glm::translate(_camera._model, _lightPos);
+    _camera._model = glm::translate(_camera._model, _light.position);
     _camera._model = glm::scale(_camera._model, glm::vec3(0.2f));
     _lightShaderProgram.setMat4("model", _camera._model);
 }
@@ -239,18 +261,17 @@ void Render::render()
     glBindTexture(GL_TEXTURE_2D, _textures["emission_map"]->_ID);
     _shaderProgram.use();
     camera();
+    // _light.position = _camera._pos; // for flashlight
+    // _light.direction = _camera._direction;
     _shaderProgram.setMat4("view", _camera._view);
     _shaderProgram.setMat4("projection", _camera._projection);
-    // _shaderProgram.setVec3("light.position", _lightPos);
-    // _shaderProgram.setVec3("light.direction", lightDirection);
-    _shaderProgram.setVec3("light.position", _camera._pos); // flashlight
-    _shaderProgram.setVec3("light.direction", _camera._direction);
-    _shaderProgram.setFloat("light.cutOff", glm::cos(glm::radians(12.5f)));
-    _shaderProgram.setFloat("light.outerCutOff", glm::cos(glm::radians(17.5f)));
+    _shaderProgram.setVec3("light.position", _light.position);
+    _shaderProgram.setVec3("light.direction", _light.direction);
+    _shaderProgram.setFloat("light.cutOff", _light.cutOff);
+    _shaderProgram.setFloat("light.outerCutOff", _light.outerCutOff);
     _shaderProgram.setFloat("material.shininess", 64.0f);
     // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     glBindVertexArray(_VAO);
-    // glm::vec3 lightColor{1.0f, 1.0f, 1.0f};
     for (int idx {0}; idx < 10; ++idx)
     {
         //_shaderProgram.setVec3("objectColor", colors[idx]);
@@ -272,11 +293,11 @@ void Render::render()
         _shaderProgram.setMat4("model", _camera._model);
         glDrawArrays(GL_TRIANGLES, 0, 36);
     }
-    // _lightShaderProgram.use();
-    // light();
-    //_lightShaderProgram.setVec3("lightColor", lightColor);
-    // glBindVertexArray(_lightVAO);
-    // glDrawArrays(GL_TRIANGLES, 0, 36);
+    _lightShaderProgram.use();
+    light();
+    _lightShaderProgram.setVec3("lightColor", _light.color);
+    glBindVertexArray(_lightVAO);
+    glDrawArrays(GL_TRIANGLES, 0, 36);
 }
 
 Render::~Render()

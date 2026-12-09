@@ -15,6 +15,7 @@ struct Material
 } ;
 struct Light
 {
+    vec3 color;
     vec3 position;
     vec3 direction;
     float cutOff;
@@ -37,7 +38,7 @@ in vec3 FragPos;
 // uniform sampler2D dirt;
 // uniform sampler2D smiley;
 uniform vec3 objectColor;
-uniform vec3 lightColor;
+//uniform vec3 lightColor;
 //uniform vec3 lightPos;
 uniform vec3 viewPos;
 uniform Material material;
