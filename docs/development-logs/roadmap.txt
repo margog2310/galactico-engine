@@ -1,0 +1,506 @@
+========================================================================
+GALACTICO ENGINE
+REVISED PORTFOLIO ROADMAP
+(Optimised for Current Pace)
+========================================================================
+
+CURRENT STATUS
+========================================================================
+
+COMPLETED
+
+[X] Git Repository
+[X] CMake Setup
+[X] GLFW
+[X] GLAD
+[X] OpenGL Window
+[X] Triangle Rendering
+[X] Shader System
+[X] Texture System
+[X] Transformations
+[X] Rotating Cube
+[X] Multiple Cubes
+[X] Camera System
+[X] WASD Controls
+[X] Mouse Look
+[X] Materials
+[X] Phong Lighting
+[X] Renderer Class
+[X] Shader Class
+[X] Texture Class
+[X] Dev Logs
+[X] README Setup
+
+========================================================================
+PHASE 2 - REAL ENGINE DEVELOPMENT
+========================================================================
+
+GOAL
+
+□ Model Loading
+□ Resource Management
+□ Scene Architecture
+□ Editor Tools
+□ Rendering Features
+
+========================================================================
+STAGE 1 - MODEL LOADING & ASSET PIPELINE
+========================================================================
+
+GOAL
+
+□ Load real 3D assets
+□ Build asset pipeline
+
+MODEL LOADING
+
+□ Setup Assimp
+□ Link Assimp through CMake
+□ Import first OBJ
+□ Render backpack model
+□ Render multiple imported models
+
+MESH SYSTEM
+
+□ Create Mesh class
+□ Store vertices
+□ Store indices
+□ Store textures
+□ Configure vertex attributes
+
+MODEL SYSTEM
+
+□ Create Model class
+□ Load model hierarchy
+□ Process meshes
+□ Load diffuse textures
+□ Load specular textures
+
+RESOURCE MANAGEMENT
+
+□ Create ResourceManager class
+□ Cache textures
+□ Cache shaders
+□ Cache models
+□ Prevent duplicate loading
+
+DELIVERABLE
+
+□ Imported models rendering properly
+□ Resource Manager implemented
+
+========================================================================
+STAGE 2 - ADVANCED LIGHTING
+========================================================================
+
+GOAL
+
+□ Learn practical lighting
+
+LIGHT TYPES
+
+□ Directional Light
+□ Point Light
+□ Spotlight
+
+MATERIALS
+
+□ Improve material system
+□ Configure shininess
+□ Configure specular strengths
+□ Support multiple materials
+
+LIGHT ATTENUATION
+
+□ Constant attenuation
+□ Linear attenuation
+□ Quadratic attenuation
+
+SCENE DEMO
+
+□ Multiple lights in scene
+□ Camera flashlight
+□ Imported model lighting demo
+
+DELIVERABLE
+
+□ Professional lighting showcase
+
+========================================================================
+STAGE 3 - FRAMEWORK ARCHITECTURE
+========================================================================
+
+GOAL
+
+□ Turn OpenGL project into engine
+
+ENTITY SYSTEM
+
+□ Create Entity class
+□ Entity IDs
+□ Entity naming
+
+COMPONENT SYSTEM
+
+□ Create Component base class
+□ AddComponent<T>()
+□ GetComponent<T>()
+□ RemoveComponent<T>()
+
+COMPONENTS
+
+□ Transform Component
+□ MeshRenderer Component
+□ Camera Component
+□ Light Component
+
+SCENE SYSTEM
+
+□ Create Scene class
+□ Create entities
+□ Destroy entities
+□ Entity registry
+
+GAME LOOP
+
+□ Scene Update()
+□ Scene Render()
+□ Scene Initialisation()
+
+DELIVERABLE
+
+□ Fully functional component architecture
+
+========================================================================
+STAGE 4 - IMGUI EDITOR
+========================================================================
+
+GOAL
+
+□ Build mini-engine editor
+
+IMGUI SETUP
+
+□ Install ImGui
+□ Docking enabled
+□ Theme setup
+
+DEBUG WINDOWS
+
+□ FPS Counter
+□ Frame Time
+□ Renderer Statistics
+
+SCENE HIERARCHY
+
+□ Entity List
+□ Entity Selection
+□ Create Entity Button
+□ Delete Entity Button
+
+INSPECTOR PANEL
+
+□ Position editing
+□ Rotation editing
+□ Scale editing
+
+MATERIAL INSPECTOR
+
+□ Material colour editing
+□ Shininess editing
+□ Texture assignment
+
+DELIVERABLE
+
+□ Unity-style editor window
+
+========================================================================
+STAGE 5 - COLLISION & INTERACTION
+========================================================================
+
+GOAL
+
+□ Scene interaction
+
+COLLISION
+
+□ AABB implementation
+□ Bounding Box class
+□ Intersection testing
+
+RAYCASTING
+
+□ Mouse picking
+□ Ray generation
+□ Object selection
+
+DEBUGGING
+
+□ Debug collision rendering
+□ Bounding box visualisation
+
+DELIVERABLE
+
+□ Clickable scene objects
+
+========================================================================
+STAGE 6 - FRAMEBUFFERS & POST PROCESSING
+========================================================================
+
+GOAL
+
+□ Intermediate graphics features
+
+FRAMEBUFFERS
+
+□ Learn render targets
+□ Create framebuffer
+□ Render scene to texture
+
+POST PROCESSING
+
+□ Create screen quad
+□ Screen-space rendering
+
+EFFECTS
+
+□ Inversion
+□ Greyscale
+□ Blur
+□ Sharpen
+□ Edge Detection
+
+DELIVERABLE
+
+□ Post-processing pipeline
+
+========================================================================
+STAGE 7 - SHADOW MAPPING
+========================================================================
+
+GOAL
+
+□ Advanced graphics showcase
+
+DEPTH PASS
+
+□ Create depth framebuffer
+□ Create shadow map texture
+
+SHADOW GENERATION
+
+□ Render depth scene
+□ Generate shadow map
+
+SHADOW APPLICATION
+
+□ Use shadow map
+□ Apply shadows in lighting shader
+
+DEBUGGING
+
+□ Shadow map visualiser
+□ Artifact fixing
+
+DELIVERABLE
+
+□ Dynamic shadows
+
+========================================================================
+STAGE 8 - PHYSICS BASICS
+========================================================================
+
+GOAL
+
+□ Basic engine physics
+
+TRANSFORMS
+
+□ Linear velocity
+□ Basic movement integration
+
+COLLISION
+
+□ Static collision response
+□ Trigger volumes
+
+OPTIONAL
+
+□ Sphere collisions
+□ Collision layers
+
+DELIVERABLE
+
+□ Interactive scene objects
+
+========================================================================
+STAGE 9 - ENGINE POLISH
+========================================================================
+
+GOAL
+
+□ Professional presentation
+
+PERFORMANCE
+
+□ FPS Counter
+□ Frame Timing
+□ Draw Call Counter
+
+RESOURCE STATS
+
+□ Loaded Textures
+□ Loaded Models
+□ Loaded Shaders
+
+DEBUG OVERLAY
+
+□ Engine statistics window
+□ Memory usage display
+
+BRANDING
+
+□ Galactico logo
+□ Editor styling
+□ Engine splash screen
+
+DELIVERABLE
+
+□ Galactico Engine v0.1
+
+========================================================================
+PORTFOLIO DOCUMENTATION
+========================================================================
+
+README
+
+□ Engine Overview
+□ Feature List
+□ Technologies Used
+□ GIF Showcase
+□ Screenshots
+
+TECHNICAL WRITEUP
+
+□ Rendering Pipeline
+□ Component Architecture
+□ Resource Management
+□ Lighting System
+□ Shadow Mapping
+
+VISUALS
+
+□ Engine Logo
+□ Architecture Diagram
+□ Screenshots
+□ Showcase GIFs
+
+VIDEOS
+
+□ Engine Overview Video
+□ Graphics Showcase
+□ Editor Demonstration
+
+========================================================================
+OPTIONAL ADVANCED FEATURES
+========================================================================
+
+Choose ONE or TWO
+
+GRAPHICS
+
+□ Normal Mapping
+□ Bloom
+□ PBR Materials
+□ SSAO
+
+TOOLS
+
+□ Asset Browser
+□ Gizmos
+□ Scene Serialization
+□ Prefabs
+
+ENGINE
+
+□ Event System
+□ Input Manager
+□ Job System
+□ Custom Memory Allocator
+
+========================================================================
+FINAL PORTFOLIO CHECKLIST
+========================================================================
+
+CORE ENGINE
+
+□ Renderer
+□ Shader System
+□ Texture System
+□ Resource Manager
+□ Model Loading
+□ Scene Management
+□ Component Architecture
+
+GRAPHICS
+
+□ Materials
+□ Multiple Lights
+□ Imported Models
+□ Post Processing
+□ Shadow Mapping
+
+TOOLS
+
+□ ImGui Editor
+□ Scene Hierarchy
+□ Inspector
+□ Performance Overlay
+
+PORTFOLIO
+
+□ GitHub Repository
+□ Dev Logs
+□ GIF Showcase
+□ Screenshots
+□ Architecture Diagram
+□ Technical Writeup
+
+========================================================================
+END RESULT
+========================================================================
+
+GALACTICO ENGINE
+
+Demonstrates:
+
+□ Modern C++
+□ OpenGL
+□ Graphics Programming
+□ Engine Architecture
+□ Resource Management
+□ Entity Component Design
+□ Asset Pipelines
+□ Tool Programming
+□ Rendering Techniques
+□ Debugging & Profiling
+
+Suitable for:
+
+□ Junior Engine Programmer
+□ Junior Gameplay Programmer
+□ Junior Graphics Programmer
+□ Junior Tools Programmer
+□ Software Engineer
+
+Estimated Remaining Time (At Your Current Pace)
+
+~6-8 Weeks
+
+Result:
+
+□ One flagship portfolio project
+□ Strong GitHub repository
+□ Interview-ready engine project
+
+========================================================================

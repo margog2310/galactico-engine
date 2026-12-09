@@ -10,18 +10,32 @@
 - Basic Lighting System
 - Material and Light structs
 - Lighting maps
-- 
+- Multiple Lights
+- Implemented Phong lighting model
+- Added directional lights
+- Added point lights
+- Added spotlight / flashlight system
+- Added material properties (ambient, diffuse, specular, shininess)
+- Refactored rendering pipeline into dedicated Render class
+- Improved texture management workflow
+- Added support for multiple textured objects
+- Created showcase scenes for testing lighting and camera systems
 
 ## Key Concepts Learned
 
 ### Camera System
+
 - Vector and Matrix maths
 - Camera position
 - View matrix generation
-- Frame-rate
+- Frame-rate independent movement
 - Delta time
 - Yaw and Pitch
 - Sensitivity and movement speed
+- View and Projection matrices
+- Perspective projection
+- Camera front, right and up vectors
+- Mouse input handling
 
 ### Lighting
 
@@ -31,9 +45,15 @@
 - Lighting maps
 - Directional light
 - Attenuation
+- Point light
 - Spotlight/Flashlight
+- Material properties
+- Light attenuation formulas
+- Multiple dynamic light sources
+- Surface normals and normal vectors
+- Fragment lighting calculations
 
---- 
+---
 
 ## Current Project Status
 
@@ -43,12 +63,22 @@ Working Features:
 - Shader System
 - Texture Loading
 - Multiple Texture Support
+- Texture Management
 - 3D Transformations
 - Perspective Projection
 - Multi-Cube Rendering
 - Camera System
-- FPS controls
-- Lighting System
+- FPS Controls
+- Material System
+- Lighting Maps
+- Directional Lights
+- Point Lights
+- Spotlights
+- Multiple Lights
+- Phong Lighting
+- Render Class
+- Shader Abstraction
+- Texture Abstraction
 
 Technology Used:
 
@@ -59,3 +89,14 @@ Technology Used:
 - GLM
 - stb_image
 - CMake
+
+---
+
+## Next Sprint
+
+- [ ] Assimp Integration
+- [ ] Mesh Class
+- [ ] Model Class
+- [ ] Resource Manager
+- [ ] Asset Pipeline Refactor
+- [ ] Import First 3D Model

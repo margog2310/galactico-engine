@@ -14,6 +14,7 @@
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 #include "stb_image.h"
+#include "light.hpp"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -26,20 +27,6 @@ struct Material {
     glm::vec3 specular;
     float shininess;
 };
-
-struct Light {
-    glm::vec3 color;
-    glm::vec3 position;
-    glm::vec3 direction;
-    float cutOff;
-    float outerCutOff;
-    glm::vec3 ambient;
-    glm::vec3 diffuse;
-    glm::vec3 specular;
-    float constant;
-    float linear;
-    float quadratic;
-} ;
 class Shader
 {
     private:
@@ -119,7 +106,9 @@ class Render
         Shader  _shaderProgram;
         Shader  _lightShaderProgram;
         Camera  _camera;
-        Light   _light;
+        DirectionalLight   _dirLight;
+        PointLight   _pointLight;
+        SpotLight   _spotLight;
         std::unordered_map<std::string, std::unique_ptr<Texture>> _textures;
 
         Render() {};
@@ -128,7 +117,7 @@ class Render
         void generateBuffers();
         void generateTextures();
         void camera();
-        void light();
+        void light(glm::vec3 position);
         void render();
         void processInput(GLFWwindow *win);
 } ;
