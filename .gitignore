@@ -1,5 +1,6 @@
 build/
 Build/
+external/assimp/build
 *.exe
 *.a
 glad.zip

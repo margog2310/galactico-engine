@@ -239,9 +239,9 @@ void Render::generateTextures()
     _dirLight = directionalLight;
     _pointLight = pointLight;
     _spotLight = spotLight;
-    _textures["diffuse_map"] = std::make_unique<Texture>("../assets/diffuse_map.png");
-    _textures["specular_map"] = std::make_unique<Texture>("../assets/specular_map.png");
-    _textures["emission_map"] = std::make_unique<Texture>("../assets/emission_map.png");
+    _textures["diffuse_map"] = std::make_unique<Texture>("../assets/diffuse_map.png", "diffuse_map");
+    _textures["specular_map"] = std::make_unique<Texture>("../assets/specular_map.png", "specular_map");
+    _textures["emission_map"] = std::make_unique<Texture>("../assets/emission_map.png", "emission_map");
     _shaderProgram.use();
     _shaderProgram.setInt("material.diffuse", _textures["diffuse_map"]->_regID);
     _shaderProgram.setInt("material.specular", _textures["specular_map"]->_regID);
@@ -254,7 +254,7 @@ void Render::generateTextures()
     for (int idx {0}; idx < 4; ++idx)
     {
         std::string name = "pointLights[" + std::to_string(idx) + "]";
-        _shaderProgram.setVec3(name + ".color",  lightColors[idx]);
+        _shaderProgram.setVec3(name + ".color",  glm::vec3(0.5f, 0.5f, 1.0f));
         _shaderProgram.setVec3(name + ".position", pointLightPositions[idx]);
         _shaderProgram.setVec3(name + ".ambient", pointLight.ambient);
         _shaderProgram.setVec3(name + ".diffuse", pointLight.diffuse);
@@ -291,7 +291,7 @@ void Render::light(glm::vec3 position)
     model = glm::translate(model, position);
     model = glm::scale(model, glm::vec3(0.2f));
     _lightShaderProgram.setMat4("model", model);
-    _lightShaderProgram.setVec3("lightColor", lightColors[idx++]);
+    _lightShaderProgram.setVec3("lightColor", glm::vec3(1.0f, 1.0f, 1.0f));
 }
 
 void Render::render()

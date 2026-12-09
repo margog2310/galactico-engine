@@ -14,13 +14,28 @@
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 #include "stb_image.h"
+#include "texture.hpp"
 #include "light.hpp"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <assimp/Importer.hpp>
+#include <assimp/scene.h>
+#include <assimp/postprocess.h>
 
+#define MAX_BONE_INFLUENCE 4
 constexpr unsigned int SCR_WIDTH = 800;
 constexpr unsigned int SCR_HEIGHT = 600;
+
+struct Vertex {
+    glm::vec3 position;
+    glm::vec3 normal;
+    glm::vec2 texCoord;
+    glm::vec3 tangent;
+    glm::vec3 bitangent;
+    int mBoneIDs[MAX_BONE_INFLUENCE];
+    float mWeights[MAX_BONE_INFLUENCE];
+} ;
 struct Material {
     glm::vec3 ambient;
     glm::vec3 diffuse;
@@ -53,20 +68,6 @@ class Shader
         void setMat4(const std::string &name, const glm::mat4 &mat) const;
 } ;
 
-class Texture
-{
-    public:
-        unsigned int _ID;
-        int _regID;
-        int _w;
-        int _h;
-        int _nrChannels;
-        GLenum  _format;
-
-        Texture() {};
-        Texture(const char *texturePath);
-        int generateRegID();
-} ;
 class Camera
 {
     public:
@@ -95,6 +96,24 @@ class Camera
         void update(Shader &shaderProgram);
         void mouseCallback(double xpos, double ypos);
         void scrollCallback(double offsetX, double offsetY);
+} ;
+
+class Mesh
+{
+    private:
+        unsigned int _VAO {0};
+        unsigned int _VBO {0};
+        unsigned int _EBO {0};
+        
+        void setup();
+    public:
+        std::vector<Vertex> _vertices;
+        std::vector<unsigned int>    _indices;
+        std::vector<Texture>    _textures;
+
+        Mesh() {};
+        Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
+        void draw(Shader &shader);
 } ;
 class Render
 {
