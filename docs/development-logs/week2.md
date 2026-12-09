@@ -94,8 +94,8 @@ Technology Used:
 
 ## Next Sprint
 
-- [ ] Assimp Integration
-- [ ] Mesh Class
+- [X] Assimp Integration
+- [X] Mesh Class
 - [ ] Model Class
 - [ ] Resource Manager
 - [ ] Asset Pipeline Refactor

@@ -54,19 +54,19 @@ GOAL
 
 MODEL LOADING
 
-□ Setup Assimp
-□ Link Assimp through CMake
+X Setup Assimp
+X Link Assimp through CMake
 □ Import first OBJ
 □ Render backpack model
 □ Render multiple imported models
 
 MESH SYSTEM
 
-□ Create Mesh class
-□ Store vertices
-□ Store indices
-□ Store textures
-□ Configure vertex attributes
+X Create Mesh class
+X Store vertices
+X Store indices
+X Store textures
+X Configure vertex attributes
 
 MODEL SYSTEM
 
