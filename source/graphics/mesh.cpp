@@ -37,26 +37,34 @@ Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std:
 
 void Mesh::draw(Shader &shader)
 {
-    unsigned int diffuseN = 1;
-    unsigned int specularN = 1;
-    unsigned int normalN = 1;
-    unsigned int heightN = 1;
+    bool hasDiffuse = false;
+    bool hasSpecular = false;
+    bool hasEmission = false;
     for (unsigned int idx {0}; idx < _textures.size(); ++idx)
     {
         glActiveTexture(GL_TEXTURE0 + idx);
-        std::string nbr;
         std::string name = _textures[idx]._type;
-        if (name == "diffuse")
-            nbr = std::to_string(diffuseN++);
-        else if (name == "specular")
-            nbr = std::to_string(specularN++);
-        else if (name == "normal")
-            nbr = std::to_string(normalN++);
-        else if (name == "height")
-            nbr = std::to_string(heightN++);
-        shader.setInt(("material." + name + nbr).c_str(), idx);
+        if (name == "texture_diffuse")
+        {
+            shader.setInt("material.diffuse", idx);
+            hasDiffuse = true;
+        }
+        else if (name == "texture_specular")
+        {
+            shader.setInt("material.specular", idx);
+            hasSpecular = true;
+        }
+        else if (name == "texture_emission")
+        {
+            shader.setInt("material.emission", idx);
+            hasEmission = true;
+        }
         glBindTexture(GL_TEXTURE_2D, _textures[idx]._ID);
     }
+    shader.setBool("material.hasDiffuse", hasDiffuse);
+    shader.setBool("material.hasSpecular", hasSpecular);
+    shader.setBool("material.hasEmission", hasEmission);
+    shader.setFloat("material.shininess", 32.0f);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(_VAO);
     glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(_indices.size()), GL_UNSIGNED_INT, 0);

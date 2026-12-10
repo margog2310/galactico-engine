@@ -17,6 +17,7 @@ void init(Render &render)
     render.generateTextures();
     glfwSetWindowUserPointer(win, &render._camera); // associates camera obj w win ptr
     glEnable(GL_DEPTH_TEST); 
+    stbi_set_flip_vertically_on_load(true);
 }
 
 int main()

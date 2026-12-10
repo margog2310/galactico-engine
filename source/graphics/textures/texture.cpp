@@ -11,7 +11,6 @@ Texture::Texture(const char *texturePath, std::string type)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    stbi_set_flip_vertically_on_load(true);
     unsigned char *data = stbi_load(_path.c_str(), &_w, &_h, &_nrChannels, 0);
     if (!data)
     {

@@ -1,0 +1,33 @@
+#ifndef MODEL_HPP
+#define MODEL_HPP
+
+#include <string>
+#include <vector>
+#include <assimp/Importer.hpp>
+#include <assimp/scene.h>
+#include <assimp/postprocess.h>
+
+class Shader;
+class Texture;
+class Mesh;
+
+class Model
+{
+    private:
+        std::vector<Mesh> _meshes;
+        std::vector<Texture> _textures_loaded;
+        std::string _directory;
+        bool gammaCorrection;
+
+        void loadModel(std::string path);
+        void processNode(aiNode *node, const aiScene *scene);
+        Mesh processMesh(aiMesh *mesh, const aiScene *scene);
+        std::vector<Texture> loadMaterialTextures(aiMaterial *material, aiTextureType type, std::string typeName);
+
+    public:
+        Model() {};
+        Model(const char *path, bool gamma = false): gammaCorrection(gamma) { loadModel(path); };
+        void draw(Shader &shader);
+} ;
+
+#endif

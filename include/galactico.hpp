@@ -1,6 +1,7 @@
 #ifndef GALACTICO_HPP
 #define GALACTICO_HPP
 
+#include <filesystem>
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -19,6 +20,7 @@
 #include "camera.hpp"
 #include "shader.hpp"
 #include "mesh.hpp"
+#include "model.hpp"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -35,6 +37,15 @@ struct Material {
     glm::vec3 specular;
     float shininess;
 };
+
+class FileSystem
+{
+    public:
+        static std::string getPath(const std::string& path)
+        {
+            return (std::filesystem::current_path() / "../assets" / path).lexically_normal().string();
+        }
+};
 class Render
 {
     public:
@@ -48,6 +59,7 @@ class Render
         DirectionalLight   _dirLight;
         PointLight   _pointLight;
         SpotLight   _spotLight;
+        Model _model;
         std::unordered_map<std::string, std::unique_ptr<Texture>> _textures;
 
         Render() {};

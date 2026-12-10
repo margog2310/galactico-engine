@@ -28,6 +28,7 @@ find_library(ASSIMP_LIBRARY
     NO_DEFAULT_PATH
     REQUIRED
 )
+find_package(ZLIB REQUIRED)
 add_executable(Galactico
     source/main.cpp
     source/core/init.cpp
@@ -35,6 +36,7 @@ add_executable(Galactico
     source/graphics/camera.cpp
     source/graphics/input.cpp
     source/graphics/mesh.cpp
+    source/graphics/model.cpp
     source/graphics/textures/stb_image.cpp
     source/graphics/textures/texture.cpp
     shaders/shader.cpp) 
@@ -48,6 +50,7 @@ target_link_libraries(Galactico
     glfw
     glad
     ${ASSIMP_LIBRARY}
+    ZLIB::ZLIB
 )
 if(WIN32)
     target_link_libraries(Galactico PRIVATE opengl32)
