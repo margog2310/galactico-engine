@@ -34,7 +34,7 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene)
     std::vector<Texture> textures;
     for (unsigned int idx {0}; idx < mesh->mNumVertices; ++idx)
     {
-        Vertex vertex;
+        Vertex vertex {};
         glm::vec3 vector;
         vector.x = mesh->mVertices[idx].x;
         vector.y = mesh->mVertices[idx].y;
@@ -53,6 +53,11 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene)
             vec.x = mesh->mTextureCoords[0][idx].x;
             vec.y = mesh->mTextureCoords[0][idx].y;
             vertex.texCoord = vec;
+        }
+        else
+            vertex.texCoord = glm::vec2(0.0f, 0.0f);
+        if (mesh->HasTangentsAndBitangents())
+        {
             vector.x = mesh->mTangents[idx].x;
             vector.y = mesh->mTangents[idx].y;
             vector.z = mesh->mTangents[idx].z;
@@ -61,9 +66,7 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene)
             vector.y = mesh->mBitangents[idx].y;
             vector.z = mesh->mBitangents[idx].z;
             vertex.bitangent = vector;
-        }
-        else
-            vertex.texCoord = glm::vec2(0.0f, 0.0f);
+        }        
         vertices.push_back(vertex);
     }
     for (unsigned int idx {0}; idx < mesh->mNumFaces; ++idx)
@@ -73,14 +76,15 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene)
             indices.push_back(face.mIndices[i]);
     }
     aiMaterial *material = scene->mMaterials[mesh->mMaterialIndex];
-    std::vector<Texture> diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
-    textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
-    std::vector<Texture> specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
-    textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
-    std::vector<Texture> normalMaps = loadMaterialTextures(material, aiTextureType_HEIGHT, "texture_normal");
-    textures.insert(textures.end(), normalMaps.begin(), normalMaps.end());
-    std::vector<Texture> heightMaps = loadMaterialTextures(material, aiTextureType_AMBIENT, "texture_height");
-    textures.insert(textures.end(), heightMaps.begin(), heightMaps.end());
+    auto albedo = loadMaterialTextures(material, aiTextureType_BASE_COLOR, "texture_albedo");
+    if (albedo.empty())
+        albedo = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_albedo");
+    auto metallic = loadMaterialTextures(material, aiTextureType_METALNESS, "texture_metallic");
+    auto roughness = loadMaterialTextures(material, aiTextureType_DIFFUSE_ROUGHNESS, "texture_roughness");
+    auto ao = loadMaterialTextures(material, aiTextureType_AMBIENT_OCCLUSION, "texture_ao");
+    auto normal = loadMaterialTextures(material, aiTextureType_NORMALS, "texture_normal");
+    for (auto *maps : {&albedo, &metallic, &roughness, &ao, &normal})
+        textures.insert(textures.end(), maps->begin(), maps->end());
     return Mesh(vertices, indices, textures);
 }
 
@@ -98,7 +102,7 @@ void Model::processNode(aiNode *node, const aiScene *scene)
 void Model::loadModel(std::string path)
 {
     Assimp::Importer import;
-    const aiScene *scene = import.ReadFile(path, aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_CalcTangentSpace);
+    const aiScene *scene = import.ReadFile(path, aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_CalcTangentSpace | aiProcess_PreTransformVertices);
     if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode)
     {
         std::cout << "ERROR::ASSIMP::" << import.GetErrorString() << std::endl;
@@ -106,6 +110,8 @@ void Model::loadModel(std::string path)
     }
     _directory = path.substr(0, path.find_last_of('/'));
     processNode(scene->mRootNode, scene);
+    std::cout << "Model loaded successfully!\n";
+    std::cout << "Meshes: " << _meshes.size() << '\n';
 }
 
 void Model::draw(Shader &shader)

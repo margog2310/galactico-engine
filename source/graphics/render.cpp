@@ -165,7 +165,9 @@ void Render::initShaders()
 {
     _shaderProgram = Shader("../shaders/vertex.shader", "../shaders/frag.shader");
     _lightShaderProgram = Shader("../shaders/light.vshader", "../shaders/light.fshader");
-    _model = Model(FileSystem::getPath("survival-guitar-backpack").c_str());
+    _model = Model(FileSystem::getPath("survival-guitar-backpack/obj.fbx").c_str());
+    std::cout << "Model mesh count: "
+          << _model.meshCount() << '\n';
 }
 
 void Render::generateBuffers()
@@ -240,6 +242,7 @@ void Render::generateTextures()
     _dirLight = directionalLight;
     _pointLight = pointLight;
     _spotLight = spotLight;
+    _shaderProgram.use();
     // _textures["diffuse_map"] = std::make_unique<Texture>("../assets/diffuse_map.png", "diffuse_map");
     // _textures["specular_map"] = std::make_unique<Texture>("../assets/specular_map.png", "specular_map");
     // _textures["emission_map"] = std::make_unique<Texture>("../assets/emission_map.png", "emission_map");
@@ -309,11 +312,12 @@ void Render::render()
     camera();
     // _light.position = _camera._pos; // for flashlight
     // _light.direction = _camera._direction;
+    _shaderProgram.setVec3("viewPos", _camera._pos);
     _shaderProgram.setMat4("view", _camera._view);
     _shaderProgram.setMat4("projection", _camera._projection);
     _shaderProgram.setFloat("material.shininess", 64.0f);
     // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
-    glBindVertexArray(_VAO);
+    //glBindVertexArray(_VAO);
     // for (int idx {0}; idx < 10; ++idx)
     // {
     //     //_shaderProgram.setVec3("objectColor", colors[idx]);
@@ -336,8 +340,8 @@ void Render::render()
     //     glDrawArrays(GL_TRIANGLES, 0, 36);
     // }
     glm::mat4 model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(0.0f, 0.0f, 0.0f)); // translate it down so it's at the center of the scene
-    model = glm::scale(model, glm::vec3(1.0f, 1.0f, 1.0f));	// it's a bit too big for our scene, so scale it down
+    model = glm::translate(model, glm::vec3(0.0f, 0.0f, -2.0f)); // translate it down so it's at the center of the scene
+    model = glm::scale(model, glm::vec3(0.01f));	// it's a bit too big for our scene, so scale it down
     _shaderProgram.setMat4("model", model);
     _model.draw(_shaderProgram);
     _lightShaderProgram.use();

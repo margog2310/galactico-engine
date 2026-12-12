@@ -49,8 +49,6 @@ void Camera::update(Shader &shaderProgram)
     _direction = glm::normalize(_direction);
     _view = getViewMatrix();
     _projection = glm::perspective(glm::radians(_fov), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
-    int viewLoc = glGetUniformLocation(shaderProgram._ID, "view");
-    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(_view));
-    int projectionLoc = glGetUniformLocation(shaderProgram._ID, "projection");
-    glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(_projection));
+    shaderProgram.setMat4("view", _view);
+    shaderProgram.setMat4("projection", _projection);
 }

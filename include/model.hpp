@@ -28,6 +28,10 @@ class Model
         Model() {};
         Model(const char *path, bool gamma = false): gammaCorrection(gamma) { loadModel(path); };
         void draw(Shader &shader);
+        unsigned int meshCount() const
+        {
+            return static_cast<unsigned int>(_meshes.size());
+        }
 } ;
 
 #endif
