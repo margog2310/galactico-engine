@@ -31,8 +31,8 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 
 ### Current Focus
 
-- 🔄 Model loading (Assimp)
-- 🔄 Resource management
+- ✅ Model loading (Assimp)
+- ✅ Resource management
 - 🔄 Scene architecture
 - 🔄 Entity component framework
 
@@ -69,7 +69,7 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 
 ### Graphics
 
-- [ ] Model Loading (Assimp)
+- [X] Model Loading (Assimp)
 - [ ] Post Processing
 - [ ] Shadow Mapping
 - [ ] Render Targets & Framebuffers
@@ -113,8 +113,8 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 
 ### Phase 2 - Asset Pipeline & Architecture 🔄
 
-- [ ] Model Loading
-- [ ] Resource Manager
+- [X] Model Loading
+- [X] Resource Manager
 - [ ] Entity Framework
 - [ ] Component Architecture
 - [ ] Scene Management
@@ -213,10 +213,10 @@ galactico-engine/
 
 ### Current Sprint
 
-- [ ] Assimp Integration
-- [ ] Mesh Class
-- [ ] Model Class
-- [ ] Resource Manager
+- [X] Assimp Integration
+- [X] Mesh Class
+- [X] Model Class
+- [X] Resource Manager
 - [ ] Asset Pipeline Refactor
 
 ---

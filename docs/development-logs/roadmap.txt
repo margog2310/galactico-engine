@@ -37,8 +37,8 @@ PHASE 2 - REAL ENGINE DEVELOPMENT
 
 GOAL
 
-□ Model Loading
-□ Resource Management
+X Model Loading
+X Resource Management
 □ Scene Architecture
 □ Editor Tools
 □ Rendering Features
@@ -56,8 +56,8 @@ MODEL LOADING
 
 X Setup Assimp
 X Link Assimp through CMake
-□ Import first OBJ
-□ Render backpack model
+X Import first OBJ
+X Render backpack model
 □ Render multiple imported models
 
 MESH SYSTEM
@@ -70,24 +70,24 @@ X Configure vertex attributes
 
 MODEL SYSTEM
 
-□ Create Model class
-□ Load model hierarchy
-□ Process meshes
-□ Load diffuse textures
-□ Load specular textures
+X Create Model class
+X Load model hierarchy
+X Process meshes
+X Load diffuse textures
+X Load specular textures
 
 RESOURCE MANAGEMENT
 
-□ Create ResourceManager class
-□ Cache textures
-□ Cache shaders
-□ Cache models
-□ Prevent duplicate loading
+X Create ResourceManager class
+X Cache textures
+X Cache shaders
+X Cache models
+X Prevent duplicate loading
 
 DELIVERABLE
 
-□ Imported models rendering properly
-□ Resource Manager implemented
+X Imported models rendering properly
+X Resource Manager implemented
 
 ========================================================================
 STAGE 2 - ADVANCED LIGHTING
@@ -434,19 +434,19 @@ FINAL PORTFOLIO CHECKLIST
 
 CORE ENGINE
 
-□ Renderer
-□ Shader System
-□ Texture System
-□ Resource Manager
-□ Model Loading
+X Renderer
+X Shader System
+X Texture System
+X Resource Manager
+X Model Loading
 □ Scene Management
 □ Component Architecture
 
 GRAPHICS
 
-□ Materials
-□ Multiple Lights
-□ Imported Models
+X Materials
+X Multiple Lights
+X Imported Models
 □ Post Processing
 □ Shadow Mapping
 
@@ -459,7 +459,7 @@ TOOLS
 
 PORTFOLIO
 
-□ GitHub Repository
+X GitHub Repository
 □ Dev Logs
 □ GIF Showcase
 □ Screenshots

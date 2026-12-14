@@ -99,44 +99,51 @@ vec3 fresnelSchlick(float cosTheta, vec3 F0)
 
 void main()
 {
+    vec3 albedo = texture(material.albedo, texCoord).rgb;
+    FragColor = vec4(albedo, 1.0);
     // Your loader currently uses GL_RGB for albedo, not an sRGB internal format.
     // Decode the JPEG here. Remove pow() if you switch the loader to GL_SRGB8.
-    vec3 albedo = pow(texture(material.albedo, texCoord).rgb, vec3(2.2));
-    float metallic = texture(material.metallic, texCoord).r;
-    float roughness = clamp(texture(material.roughness, texCoord).r, 0.04, 1.0);
-    float ao = texture(material.ao, texCoord).r;
+    // vec3 albedo = pow(texture(material.albedo, texCoord).rgb, vec3(2.2));
+    // float metallic = texture(material.metallic, texCoord).r;
+    // float roughness = clamp(texture(material.roughness, texCoord).r, 0.04, 1.0);
+    // float ao = texture(material.ao, texCoord).r;
+    // vec3 albedo = vec3(0.8);
+    // float metallic = 0.0;
+    // float roughness = 0.65;
+    // float ao = 1.0;
+    // vec3 tangentNormal = texture(material.normal, texCoord).rgb * 2.0 - 1.0;
+    // vec3 N = normalize(Normal)
+    // Normal = N;
+    // //vec3 N = normalize(TBN * tangentNormal);
+    // vec3 V = normalize(viewPos - FragPos);
+    // vec3 F0 = mix(vec3(0.04), albedo, metallic);
+    // vec3 Lo = vec3(0.0);
+    // for (int i = 0; i < NR_POINT_LIGHTS; ++i)
+    // {
+    //     vec3 toLight = pointLights[i].position - FragPos;
+    //     float distance = length(toLight);
+    //     vec3 L = normalize(toLight);
+    //     vec3 H = normalize(V + L);
+    //     float attenuation = 1.0 / (pointLights[i].constant + pointLights[i].linear * distance
+    //                                 + pointLights[i].quadratic * distance * distance);
+    //     vec3 radiance = pointLights[i].color * pointLights[i].diffuse * attenuation;
 
-    vec3 tangentNormal = texture(material.normal, texCoord).rgb * 2.0 - 1.0;
-    vec3 N = normalize(TBN * tangentNormal);
-    vec3 V = normalize(viewPos - FragPos);
-    vec3 F0 = mix(vec3(0.04), albedo, metallic);
-    vec3 Lo = vec3(0.0);
-    for (int i = 0; i < NR_POINT_LIGHTS; ++i)
-    {
-        vec3 toLight = pointLights[i].position - FragPos;
-        float distance = length(toLight);
-        vec3 L = normalize(toLight);
-        vec3 H = normalize(V + L);
-        float attenuation = 1.0 / (pointLights[i].constant + pointLights[i].linear * distance
-                                    + pointLights[i].quadratic * distance * distance);
-        vec3 radiance = pointLights[i].color * pointLights[i].diffuse * attenuation;
+    //     float NdotL = max(dot(N, L), 0.0);
+    //     float NdotV = max(dot(N, V), 0.0);
+    //     float D = distributionGGX(N, H, roughness);
+    //     float G = geometrySmith(N, V, L, roughness);
+    //     vec3 F = fresnelSchlick(max(dot(H, V), 0.0), F0);
+    //     vec3 specular = (D * G * F) / max(4.0 * NdotV * NdotL, 0.001);
+    //     vec3 kS = F;
+    //     vec3 kD = (vec3(1.0) - kS) * (1.0 - metallic);
+    //     Lo += (kD * albedo / PI + specular) * radiance * NdotL;
+    // }
 
-        float NdotL = max(dot(N, L), 0.0);
-        float NdotV = max(dot(N, V), 0.0);
-        float D = distributionGGX(N, H, roughness);
-        float G = geometrySmith(N, V, L, roughness);
-        vec3 F = fresnelSchlick(max(dot(H, V), 0.0), F0);
-        vec3 specular = (D * G * F) / max(4.0 * NdotV * NdotL, 0.001);
-        vec3 kS = F;
-        vec3 kD = (vec3(1.0) - kS) * (1.0 - metallic);
-        Lo += (kD * albedo / PI + specular) * radiance * NdotL;
-    }
-
-    vec3 color = vec3(0.03) * albedo * ao + Lo;
-    // Tone-map and convert linear color for the display.
-    color = color / (color + vec3(1.0));
-    color = pow(color, vec3(1.0 / 2.2));
-    FragColor = vec4(color, 1.0);
+    // vec3 color = vec3(0.03) * albedo * ao + Lo;
+    // // Tone-map and convert linear color for the display.
+    // color = color / (color + vec3(1.0));
+    // color = pow(color, vec3(1.0 / 2.2));
+    // FragColor = vec4(color, 1.0);
 }
 
 // vec3 calcDirLight(DirLight light, vec3 normal, vec3 viewDir);

@@ -96,7 +96,7 @@ Technology Used:
 
 - [X] Assimp Integration
 - [X] Mesh Class
-- [ ] Model Class
-- [ ] Resource Manager
-- [ ] Asset Pipeline Refactor
-- [ ] Import First 3D Model
+- [X] Model Class
+- [X] Resource Manager
+- [X] Asset Pipeline Refactor
+- [X] Import First 3D Model

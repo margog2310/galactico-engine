@@ -12,13 +12,13 @@ void init(Render &render)
 {
     win = initWindow();
     initGlad();
+    stbi_set_flip_vertically_on_load(true);
     render.initShaders();
     render.generateBuffers();
     render.generateTextures();
     glfwSetWindowUserPointer(win, &render._camera); // associates camera obj w win ptr
     glEnable(GL_DEPTH_TEST); 
     glDisable(GL_CULL_FACE);
-    stbi_set_flip_vertically_on_load(true);
 }
 
 int main()
