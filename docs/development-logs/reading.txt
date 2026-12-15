@@ -1,0 +1,312 @@
+========================================================================
+GALACTICO ENGINE
+4-WEEK READING PLAN
+========================================================================
+
+Goal:
+Support the transition from an OpenGL project to a game engine while
+continuing to build rendering knowledge.
+
+Estimated Time:
+3-5 hours reading per week
+
+Rule:
+Read only what directly supports what you're building that week.
+
+========================================================================
+WEEK 1
+SCENE SYSTEMS & COMPONENTS
+========================================================================
+
+CURRENT DEVELOPMENT FOCUS
+
+□ Scene Class
+□ Entity Class
+□ Transform Component
+□ MeshRenderer Component
+
+-----------------------------------------------------------------------
+
+GAME PROGRAMMING PATTERNS
+
+□ Game Loop
+□ Component
+
+Take Notes On
+
+□ Engine update loops
+□ Separation of responsibilities
+□ Composition vs inheritance
+□ Reusable game objects
+
+Apply To
+
+□ Scene::Update()
+□ Scene::Render()
+□ Entity design
+□ Component architecture
+
+-----------------------------------------------------------------------
+
+LEARNOPENGL
+
+□ Depth Testing
+□ Blending
+
+Take Notes On
+
+□ Transparency
+□ Draw order
+□ Depth buffers
+□ Fragment rejection
+
+Apply To
+
+□ Improve current renderer
+□ Understand rendering pipeline better
+
+========================================================================
+WEEK 2
+RESOURCE MANAGEMENT & ENGINE STRUCTURE
+========================================================================
+
+CURRENT DEVELOPMENT FOCUS
+
+□ Resource Manager
+□ Asset Loading
+□ Asset Caching
+
+-----------------------------------------------------------------------
+
+GAME PROGRAMMING PATTERNS
+
+□ Event Queue
+□ Command
+
+Take Notes On
+
+□ System communication
+□ Input abstraction
+□ Action handling
+□ Decoupling systems
+
+Apply To
+
+□ Future input systems
+□ Tool development
+□ Engine messaging
+
+-----------------------------------------------------------------------
+
+GAME ENGINE ARCHITECTURE
+
+Reference Reading
+
+□ Resource Management
+□ Asset Systems
+
+Take Notes On
+
+□ Asset ownership
+□ Asset lifetime
+□ Loading pipelines
+□ Resource caching
+
+Apply To
+
+□ Texture cache
+□ Model cache
+□ Shader cache
+
+-----------------------------------------------------------------------
+
+LEARNOPENGL
+
+□ Face Culling
+□ Stencil Testing
+
+========================================================================
+WEEK 3
+FRAMEBUFFERS & ADVANCED RENDERING
+========================================================================
+
+CURRENT DEVELOPMENT FOCUS
+
+□ Framebuffer Class
+□ Render-to-Texture
+□ Post Processing Foundation
+
+-----------------------------------------------------------------------
+
+LEARNOPENGL
+
+□ Framebuffers
+□ Cubemaps
+
+Take Notes On
+
+□ Render passes
+□ Off-screen rendering
+□ Post-processing
+□ Skyboxes
+
+Apply To
+
+□ Post-processing pipeline
+□ Future editor viewport
+
+-----------------------------------------------------------------------
+
+GAME PROGRAMMING PATTERNS
+
+□ Service Locator
+
+Take Notes On
+
+□ Accessing engine systems
+□ Renderer ownership
+□ Resource access
+
+Apply To
+
+□ Renderer access
+□ Resource management
+□ Engine subsystems
+
+========================================================================
+WEEK 4
+ADVANCED LIGHTING & SHADOWS
+========================================================================
+
+CURRENT DEVELOPMENT FOCUS
+
+□ Advanced Materials
+□ Shadow Mapping
+□ Rendering Improvements
+
+-----------------------------------------------------------------------
+
+LEARNOPENGL
+
+□ Advanced Lighting
+□ Gamma Correction
+□ Normal Mapping
+□ Shadow Mapping
+
+Take Notes On
+
+□ Realistic lighting
+□ Surface detail
+□ Shadow passes
+□ Depth maps
+
+Apply To
+
+□ Material system
+□ Lighting system
+□ Shadow renderer
+
+-----------------------------------------------------------------------
+
+GAME PROGRAMMING PATTERNS
+
+□ State
+
+Take Notes On
+
+□ Game states
+□ Editor states
+□ State transitions
+
+Apply To
+
+□ Future editor
+□ Runtime/game modes
+
+========================================================================
+OPTIONAL READING (EVERY WEEK)
+========================================================================
+
+HANDMADE HERO
+
+□ 1-2 Episodes
+
+Focus On
+
+□ Architecture decisions
+□ Development workflow
+□ Problem solving
+
+Do NOT Focus On
+
+□ Replicating implementation
+□ Following episode-by-episode
+
+-----------------------------------------------------------------------
+
+GAME ENGINE ARCHITECTURE
+
+Use As Reference Only
+
+When Building
+
+□ Scene Systems
+□ Resource Management
+□ Rendering Systems
+□ Asset Pipelines
+
+========================================================================
+HIGH PRIORITY CHAPTERS
+========================================================================
+
+LEARNOPENGL
+
+✓ Depth Testing
+✓ Blending
+✓ Framebuffers
+✓ Advanced Lighting
+✓ Normal Mapping
+✓ Shadow Mapping
+
+GAME PROGRAMMING PATTERNS
+
+✓ Game Loop
+✓ Component
+✓ Event Queue
+✓ Command
+✓ Service Locator
+✓ State
+
+========================================================================
+END OF MONTH GOAL
+========================================================================
+
+Galactico
+│
+├── Renderer
+├── Shader
+├── Texture
+├── Model
+├── Mesh
+├── ResourceManager
+├── Scene
+├── Entity
+├── Components
+└── Framebuffer System
+
+Graphics Knowledge
+
+□ Advanced OpenGL
+□ Render Targets
+□ Post Processing
+□ Shadow Mapping
+
+Architecture Knowledge
+
+□ Game Loop
+□ Components
+□ Event Systems
+□ Engine Services
+□ State Management
+
+========================================================================

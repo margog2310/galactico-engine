@@ -49,8 +49,8 @@ STAGE 1 - MODEL LOADING & ASSET PIPELINE
 
 GOAL
 
-□ Load real 3D assets
-□ Build asset pipeline
+X Load real 3D assets
+X Build asset pipeline
 
 MODEL LOADING
 
@@ -95,36 +95,36 @@ STAGE 2 - ADVANCED LIGHTING
 
 GOAL
 
-□ Learn practical lighting
+X Learn practical lighting
 
 LIGHT TYPES
 
-□ Directional Light
-□ Point Light
-□ Spotlight
+X Directional Light
+X Point Light
+X Spotlight
 
 MATERIALS
 
-□ Improve material system
-□ Configure shininess
-□ Configure specular strengths
-□ Support multiple materials
+X Improve material system
+X Configure shininess
+X Configure specular strengths
+X Support multiple materials
 
 LIGHT ATTENUATION
 
-□ Constant attenuation
-□ Linear attenuation
-□ Quadratic attenuation
+X Constant attenuation
+X Linear attenuation
+X Quadratic attenuation
 
 SCENE DEMO
 
-□ Multiple lights in scene
-□ Camera flashlight
-□ Imported model lighting demo
+X Multiple lights in scene
+X Camera flashlight
+X Imported model lighting demo
 
 DELIVERABLE
 
-□ Professional lighting showcase
+X Professional lighting showcase
 
 ========================================================================
 STAGE 3 - FRAMEWORK ARCHITECTURE

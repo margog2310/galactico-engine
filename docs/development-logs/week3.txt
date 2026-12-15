@@ -1,0 +1,166 @@
+========================================================================
+WEEK 3 - ENGINE ARCHITECTURE
+========================================================================
+
+GOAL
+
+□ Transition Galactico from OpenGL project
+  into an engine framework
+
+CURRENT STATUS
+
+[X] OpenGL Renderer
+[X] Shader System
+[X] Texture System
+[X] Camera System
+[X] Materials
+[X] Multiple Lights
+[X] Assimp Integration
+[X] Mesh Class
+[X] Model Class
+[X] Imported Models
+
+========================================================================
+DAY 1 - SCENE SYSTEM
+========================================================================
+
+SCENE
+
+□ Create Scene class
+□ Store scene entities
+□ Create Scene::Update()
+□ Create Scene::Render()
+
+REFACTOR
+
+□ Move cube storage from main.cpp
+□ Move model storage from main.cpp
+□ Move light storage from main.cpp
+
+DELIVERABLE
+
+□ Scene owns all world objects
+
+========================================================================
+DAY 2 - ENTITY SYSTEM
+========================================================================
+
+ENTITY
+
+□ Create Entity class
+□ Add Entity ID
+□ Add Entity Name
+
+TRANSFORM
+
+□ Position
+□ Rotation
+□ Scale
+
+DELIVERABLE
+
+□ Cubes become entities
+□ Models become entities
+□ Lights become entities
+
+========================================================================
+DAY 3 - COMPONENT SYSTEM
+========================================================================
+
+COMPONENTS
+
+□ Create Component base class
+
+IMPLEMENT
+
+□ Transform Component
+□ MeshRenderer Component
+
+ENTITY
+
+□ AddComponent()
+□ GetComponent()
+
+DELIVERABLE
+
+□ Entities use components
+
+========================================================================
+DAY 4 - ADVANCED OPENGL
+========================================================================
+
+LEARNOPENGL
+
+□ Depth Testing
+□ Stencil Testing
+□ Blending
+□ Face Culling
+
+INTEGRATION
+
+□ Integrate useful features into Galactico
+
+DELIVERABLE
+
+□ Improved renderer foundation
+
+========================================================================
+DAY 5 - FRAMEBUFFERS
+========================================================================
+
+LEARNOPENGL
+
+□ Study Framebuffers
+
+IMPLEMENT
+
+□ Create framebuffer
+□ Render scene to texture
+□ Display framebuffer result
+
+DELIVERABLE
+
+□ First render-to-texture pipeline
+
+========================================================================
+READING
+========================================================================
+
+GAME PROGRAMMING PATTERNS
+
+□ Game Loop
+□ Component Pattern
+□ Event Queue Pattern
+
+NOTES
+
+□ Record architecture ideas
+□ Update development log
+
+========================================================================
+END OF SPRINT
+========================================================================
+
+EXPECTED ENGINE STRUCTURE
+
+Galactico
+│
+├── Renderer
+├── Shader
+├── Texture
+├── Camera
+├── Model
+├── Mesh
+├── Scene
+├── Entity
+└── Components
+
+DELIVERABLES
+
+□ Scene System
+□ Entity System
+□ Component System
+□ Framebuffer Rendering
+□ Advanced OpenGL Knowledge
+
+========================================================================
