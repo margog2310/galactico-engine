@@ -318,32 +318,31 @@ void Render::render()
     _shaderProgram.setFloat("material.shininess", 64.0f);
     // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     //glBindVertexArray(_VAO);
-    // for (int idx {0}; idx < 10; ++idx)
-    // {
-    //     //_shaderProgram.setVec3("objectColor", colors[idx]);
-    //     //_shaderProgram.setVec3("material.ambient", materials[idx].ambient);
-    //     //_shaderProgram.setVec3("material.diffuse", materials[idx].diffuse);
-    //     // _shaderProgram.setVec3("material.specular", materials[idx].specular);
-    //     // _shaderProgram.setFloat("material.shininess", materials[idx].shininess);
-    //     // lightColor.x = sin(glfwGetTime() * 2.0f);
-    //     // lightColor.y = sin(glfwGetTime() * 0.7f);
-    //     // lightColor.z = sin(glfwGetTime() * 1.3f);
-    //     // glm::vec3 diffuseColor = lightColor   * glm::vec3(0.5f); 
-    //     // glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f); 
-    //     // _shaderProgram.setVec3("light.ambient", ambientColor);
-    //     // _shaderProgram.setVec3("light.diffuse", diffuseColor);
-    //     _camera._model = glm::mat4(1.0f);
-    //     _camera._model = glm::translate(_camera._model, cubePositions[idx]);
-    //     float angle = glm::radians(5.0f * idx + 1) * glfwGetTime();
-    //     _camera._model = glm::rotate(_camera._model, angle, glm::vec3(1.0f, 0.3f, 0.5f));
-    //     _shaderProgram.setMat4("model", _camera._model);
-    //     glDrawArrays(GL_TRIANGLES, 0, 36);
-    // }
+    for (int idx {0}; idx < 10; ++idx)
+    {
+        //_shaderProgram.setVec3("objectColor", colors[idx]);
+        //_shaderProgram.setVec3("material.ambient", materials[idx].ambient);
+        //_shaderProgram.setVec3("material.diffuse", materials[idx].diffuse);
+        // _shaderProgram.setVec3("material.specular", materials[idx].specular);
+        // _shaderProgram.setFloat("material.shininess", materials[idx].shininess);
+        // lightColor.x = sin(glfwGetTime() * 2.0f);
+        // lightColor.y = sin(glfwGetTime() * 0.7f);
+        // lightColor.z = sin(glfwGetTime() * 1.3f);
+        // glm::vec3 diffuseColor = lightColor   * glm::vec3(0.5f); 
+        // glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f); 
+        // _shaderProgram.setVec3("light.ambient", ambientColor);
+        // _shaderProgram.setVec3("light.diffuse", diffuseColor);
+        Entity currEntity;
+        currEntity.setTransfromPos(cubePositions[idx]);
+        _camera._model = currEntity.getModelMatrix();
+        _shaderProgram.setMat4("model", _camera._model);
+        glDrawArrays(GL_TRIANGLES, 0, 36);
+    }
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(0.0f, 0.0f, -2.0f)); // translate it down so it's at the center of the scene
     model = glm::scale(model, glm::vec3(0.01f));	// it's a bit too big for our scene, so scale it down
     _shaderProgram.setMat4("model", model);
-    _model.draw(_shaderProgram);
+    //_model.draw(_shaderProgram);
     _lightShaderProgram.use();
     _lightShaderProgram.setMat4("projection", _camera._projection);
     _lightShaderProgram.setMat4("view", _camera._view);

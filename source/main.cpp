@@ -25,26 +25,18 @@ int main()
 {
     std::cout << "Galactico is starting..." << std::endl;
 
-    Entity cube("cube");
-    Entity cone("cone");
-    Entity block("block");
-
-    std::cout << cube << std::endl
-                << cone << std::endl
-                << block << std::endl;
-
-    // Render render;
-    // init(render);
-    // while (!glfwWindowShouldClose(win))
-    // {
-    //     render.processInput(win);
-    //     // rendering
-    //     //glClearColor(0.2f, 0.3f, 0.3f, 1.0f); // configure screen color (state - setting)
-    //     glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
-    //     render.render();
-    //     glfwSwapBuffers(win); // swap colour buffer
-    //     glfwPollEvents(); // check if any events triggered
-    // }
-    // cleanup();
+    Render render;
+    init(render);
+    while (!glfwWindowShouldClose(win))
+    {
+        render.processInput(win);
+        // rendering
+        //glClearColor(0.2f, 0.3f, 0.3f, 1.0f); // configure screen color (state - setting)
+        glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+        render.render();
+        glfwSwapBuffers(win); // swap colour buffer
+        glfwPollEvents(); // check if any events triggered
+    }
+    cleanup();
     return 0;
 }

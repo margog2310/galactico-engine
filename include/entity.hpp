@@ -33,6 +33,7 @@ class Entity
         Transform getTransform() const { return _transform; }; 
         glm::mat4 getModelMatrix() const;
         void setName(std::string name) { _name = name; };
+        void setTransfromPos(glm::vec3 pos) {_transform.position = pos; };
 } ;
 
 std::ostream& operator<<(std::ostream& out, const Entity& entity);
