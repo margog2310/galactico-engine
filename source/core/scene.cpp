@@ -1,0 +1,2 @@
+#include "galactico.hpp"
+
