@@ -136,9 +136,9 @@ GOAL
 
 ENTITY SYSTEM
 
-□ Create Entity class
-□ Entity IDs
-□ Entity naming
+X Create Entity class
+X Entity IDs
+X Entity naming
 
 COMPONENT SYSTEM
 

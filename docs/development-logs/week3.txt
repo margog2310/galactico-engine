@@ -47,15 +47,15 @@ DAY 2 - ENTITY SYSTEM
 
 ENTITY
 
-□ Create Entity class
-□ Add Entity ID
-□ Add Entity Name
+X Create Entity class
+X Add Entity ID
+X Add Entity Name
 
 TRANSFORM
 
-□ Position
-□ Rotation
-□ Scale
+X Position
+X Rotation
+X Scale
 
 DELIVERABLE
 
