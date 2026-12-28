@@ -4,7 +4,7 @@
 #include <string>
 
 class Entity;
-
+class Render;
 class Scene
 {
     private:
@@ -14,8 +14,8 @@ class Scene
     public:
         Scene(std::string name): _name(name) {};
         ~Scene() {};
-        Entity createEntity(std::string name);
-        Entity& getEntity(std::uint32_t _id) const;
+        Entity* createEntity(std::string name);
+        Entity& getEntity(std::uint32_t _id);
         void removeEntity(std::uint32_t _id);
         std::vector<std::unique_ptr<Entity>>& getEntities() { return _entities; };
 

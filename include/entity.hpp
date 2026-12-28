@@ -24,16 +24,16 @@ class Entity
     Transform _transform;
     
     public:
-    Entity() {};
+    Entity(): _name(), _id(generateEntityID()) {};
     Entity(std::string name): _name(name), _id(generateEntityID()) {};
     ~Entity() {};
     
-        std::string getName() const { return _name; };
-        std::uint32_t getID() const { return _id; };
-        Transform getTransform() const { return _transform; }; 
-        glm::mat4 getModelMatrix() const;
-        void setName(std::string name) { _name = name; };
-        void setTransfromPos(glm::vec3 pos) {_transform.position = pos; };
+    std::string getName() const { return _name; };
+    std::uint32_t getID() const { return _id; };
+    Transform getTransform() const { return _transform; }; 
+    glm::mat4 getModelMatrix() const;
+    void setName(std::string name) { _name = name; };
+    void setTransfromPos(glm::vec3 pos) {_transform.position = pos; };
 } ;
 
 std::ostream& operator<<(std::ostream& out, const Entity& entity);
