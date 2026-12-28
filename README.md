@@ -11,11 +11,9 @@ while providing the foundation for a small playable 3D game.
 
 ## Project Status
 
-### Week 2 - Advanced Lighting and Engine Foundations
+### Week 3 - Engine Architecture
 
-![Week 2](docs/screenshots/galactico_rotating_cubes.gif)
-![Week 2](docs/screenshots/galactico_lighting_showcase.gif)
-![Week 2](docs/screenshots/galactico_crate_lighting.gif)
+![Week 3](docs/screenshots/survival_backpack2.png)
 
 Current work focuses on transitioning from an OpenGL learning project into a reusable engine architecture.
 
@@ -44,16 +42,16 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 
 - OpenGL Renderer
 - Shader Management System
-- Texture Loading & Binding
+- Texture Management System
 - Material System
-- Directional Lighting
-- Point Lights
-- Spotlights
 - Multiple Light Support
 - Phong Lighting Model
 - 3D Camera System
 - FPS-Style Controls
 - Multiple Object Rendering
+- Asset Pipeline
+- Assimp Integration
+- Imported Models
 
 ### Engine
 
@@ -62,6 +60,8 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 - Texture Abstraction
 - CMake Build System
 - Asset Directory Structure
+- Entity System
+- Transform System
 
 ---
 
@@ -78,9 +78,9 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 
 - [ ] Resource Manager
 - [ ] Scene System
-- [ ] Entity Framework
+- [X] Entity Framework
 - [ ] Component System
-- [ ] Asset Pipeline
+- [X] Asset Pipeline
 - [ ] Serialization
 
 ### Tools
@@ -115,7 +115,7 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 
 - [X] Model Loading
 - [X] Resource Manager
-- [ ] Entity Framework
+- [X] Entity Framework
 - [ ] Component Architecture
 - [ ] Scene Management
 
@@ -153,9 +153,9 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 - GLM
 - stb_image
 - CMake
+- Assimp
 
 Planned:
-- Assimp
 - Dear ImGui
 - ImGuizmo
 - FMOD/SDL_mixer
@@ -189,35 +189,29 @@ galactico-engine/
 - [x] Texture Loading
 - [x] Rotating Cube
 
-### Week 2 ✅
+### Week 3 ✅
 
-- [x] Camera System
-- [x] WASD Controls
-- [x] Mouse Look
-- [x] Basic Lighting
-- [x] Materials
-- [x] Lighting Maps
-- [x] Light Casters
-- [x] Multiple Lights
+- [x] Assimp Integration
+- [x] Mesh class
+- [x] Model class
+- [x] Improved material system
+- [x] Light Attenuation
+- [x] Asset Pipeline refactor
+- [x] Imported first 3D Model
 
 ### Engine Progress
 
-- [x] Renderer abstraction
-- [x] Shader system
-- [x] Texture system
-- [x] Camera system
-- [x] Light source rendering
-- [x] Material system
-- [x] Multiple light support
-- [x] Texture management improvements
+- [x] Entity class
+- [x] Transform struct
+- [x] All scene objects turned into Entities
 
 ### Current Sprint
 
-- [X] Assimp Integration
-- [X] Mesh Class
-- [X] Model Class
-- [X] Resource Manager
-- [ ] Asset Pipeline Refactor
+- [ ] Scene System
+- [ ] Component System
+- [ ] Advanced OpenGl
+- [ ] Framebuffers
+- [ ] Game Programming Patterns
 
 ---
 

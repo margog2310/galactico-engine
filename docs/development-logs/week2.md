@@ -1,4 +1,4 @@
-# Week 2 - Camera System
+# Week 2 - Camera System & Lighting System
 
 ## Completed
 
