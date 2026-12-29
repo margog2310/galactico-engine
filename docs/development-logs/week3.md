@@ -67,7 +67,7 @@ Techology Used:
 
 ## Next Sprint
 
-- [ ] Scene System
+- [X] Scene System
 - [ ] Component System
 - [ ] Advanced OpenGl
 - [ ] Framebuffers

@@ -58,7 +58,7 @@ X Setup Assimp
 X Link Assimp through CMake
 X Import first OBJ
 X Render backpack model
-□ Render multiple imported models
+X Render multiple imported models
 
 MESH SYSTEM
 

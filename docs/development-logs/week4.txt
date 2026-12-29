@@ -26,20 +26,20 @@ DAY 1 - SCENE SYSTEM
 
 SCENE
 
-□ Create Scene class
-□ Store scene entities
-□ Create Scene::Update()
-□ Create Scene::Render()
+X Create Scene class
+X Store scene entities
+X Create Scene::Update()
+X Create Scene::Render()
 
 REFACTOR
 
-□ Move cube storage from main.cpp
-□ Move model storage from main.cpp
-□ Move light storage from main.cpp
+X Move cube storage from main.cpp
+X Move model storage from main.cpp
+X Move light storage from main.cpp
 
 DELIVERABLE
 
-□ Scene owns all world objects
+X Scene owns all world objects
 
 ========================================================================
 DAY 2 - ENTITY SYSTEM
@@ -59,9 +59,9 @@ X Scale
 
 DELIVERABLE
 
-□ Cubes become entities
-□ Models become entities
-□ Lights become entities
+X Cubes become entities
+X Models become entities
+X Lights become entities
 
 ========================================================================
 DAY 3 - COMPONENT SYSTEM

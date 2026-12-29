@@ -31,7 +31,7 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 
 - ✅ Model loading (Assimp)
 - ✅ Resource management
-- 🔄 Scene architecture
+- ✅ Scene architecture
 - 🔄 Entity component framework
 
 ---
@@ -60,8 +60,10 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 - Texture Abstraction
 - CMake Build System
 - Asset Directory Structure
+- Resource Manager
 - Entity System
 - Transform System
+- Scene Architeture
 
 ---
 
@@ -76,8 +78,8 @@ Current work focuses on transitioning from an OpenGL learning project into a reu
 
 ### Engine
 
-- [ ] Resource Manager
-- [ ] Scene System
+- [X] Resource Manager
+- [X] Scene System
 - [X] Entity Framework
 - [ ] Component System
 - [X] Asset Pipeline
@@ -179,16 +181,6 @@ galactico-engine/
 
 ## Development Log
 
-### Week 1 ✅
-
-- [x] Repository Setup
-- [x] GLFW Integration
-- [x] GLAD Integration
-- [x] First Triangle
-- [x] Shader System
-- [x] Texture Loading
-- [x] Rotating Cube
-
 ### Week 3 ✅
 
 - [x] Assimp Integration
@@ -207,7 +199,7 @@ galactico-engine/
 
 ### Current Sprint
 
-- [ ] Scene System
+- [X] Scene System
 - [ ] Component System
 - [ ] Advanced OpenGl
 - [ ] Framebuffers
