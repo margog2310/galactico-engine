@@ -8,35 +8,37 @@ void cleanup()
     glfwTerminate();
 }
 
-void init(Render &render)
-{
-    win = initWindow();
-    initGlad();
-    stbi_set_flip_vertically_on_load(true);
-    render.initShaders();
-    render.generateBuffers();
-    render.generateTextures();
-    glfwSetWindowUserPointer(win, &render._camera); // associates camera obj w win ptr
-    glEnable(GL_DEPTH_TEST); 
-    glDisable(GL_CULL_FACE);
-}
-
 int main()
 {
     std::cout << "Galactico is starting..." << std::endl;
-
+    
+    win = initWindow();
+    initGlad();
+    stbi_set_flip_vertically_on_load(true);
+    
+    ResourceManager resources;
     Render render;
-    init(render);
+    Scene scene("Main Scene");
+    float lastFrame = 0.0f;
+    
+    render.init(resources);
+    render.generateTextures();
+    glfwSetWindowUserPointer(win, &render._camera); // associates camera obj w win ptr
+    scene.init(resources);
     while (!glfwWindowShouldClose(win))
     {
-        render.processInput(win);
-        // rendering
-        //glClearColor(0.2f, 0.3f, 0.3f, 1.0f); // configure screen color (state - setting)
+        float currentFrame = static_cast<float>(glfwGetTime());
+        float deltaTime = currentFrame - lastFrame;
+        lastFrame = currentFrame;
+
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
-        render.render();
+        scene.processInput(win);
+        scene.update(deltaTime);
+        scene.render(render);
         glfwSwapBuffers(win); // swap colour buffer
         glfwPollEvents(); // check if any events triggered
     }
+    resources.unloadUnused();
     cleanup();
     return 0;
 }

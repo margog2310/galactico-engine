@@ -161,13 +161,12 @@ Material materials[10] = {
     }
 };
 
-void Render::initShaders()
+void Render::init(ResourceManager& resources)
 {
-    _shaderProgram = Shader("../shaders/vertex.shader", "../shaders/frag.shader");
-    _lightShaderProgram = Shader("../shaders/light.vshader", "../shaders/light.fshader");
-    _model = Model(FileSystem::getPath("survival-guitar-backpack/obj.fbx").c_str());
-    std::cout << "Model mesh count: "
-          << _model.meshCount() << '\n';
+    _shaderProgram = *resources.loadShader("../shaders/vertex.shader", "../shaders/frag.shader");
+    generateBuffers();
+    glEnable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
 }
 
 void Render::generateBuffers()
@@ -243,18 +242,7 @@ void Render::generateTextures()
     _pointLight = pointLight;
     _spotLight = spotLight;
     _shaderProgram.use();
-    // _textures["diffuse_map"] = std::make_unique<Texture>("../assets/diffuse_map.png", "diffuse_map");
-    // _textures["specular_map"] = std::make_unique<Texture>("../assets/specular_map.png", "specular_map");
-    // _textures["emission_map"] = std::make_unique<Texture>("../assets/emission_map.png", "emission_map");
-    // _shaderProgram.use();
-    // _shaderProgram.setInt("material.diffuse", _textures["diffuse_map"]->_regID);
-    // _shaderProgram.setInt("material.specular", _textures["specular_map"]->_regID);
-    // _shaderProgram.setInt("material.emission", _textures["emission_map"]->_regID);
     _shaderProgram.setVec3("viewPos", _camera._pos);
-    // _shaderProgram.setVec3("dirLight.direction", _dirLight.direction);
-    // _shaderProgram.setVec3("dirLight.ambient", _dirLight.ambient);
-    // _shaderProgram.setVec3("dirLight.diffuse", _dirLight.diffuse);
-    // _shaderProgram.setVec3("dirLight.specular", _dirLight.specular);
     for (int idx {0}; idx < 4; ++idx)
     {
         std::string name = "pointLights[" + std::to_string(idx) + "]";
@@ -301,13 +289,6 @@ void Render::light(glm::vec3 position)
 void Render::render()
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // wireframe mode
-    // glActiveTexture(GL_TEXTURE0);
-    // glBindTexture(GL_TEXTURE_2D, _textures["diffuse_map"]->_ID);
-    // glActiveTexture(GL_TEXTURE1);
-    // glBindTexture(GL_TEXTURE_2D, _textures["specular_map"]->_ID);
-    // glActiveTexture(GL_TEXTURE2);
-    // glBindTexture(GL_TEXTURE_2D, _textures["emission_map"]->_ID);
     _shaderProgram.use();
     camera();
     // _light.position = _camera._pos; // for flashlight
@@ -316,28 +297,6 @@ void Render::render()
     _shaderProgram.setMat4("view", _camera._view);
     _shaderProgram.setMat4("projection", _camera._projection);
     _shaderProgram.setFloat("material.shininess", 64.0f);
-    // glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
-    //glBindVertexArray(_VAO);
-    // for (int idx {0}; idx < 10; ++idx)
-    // {
-    //     //_shaderProgram.setVec3("objectColor", colors[idx]);
-    //     //_shaderProgram.setVec3("material.ambient", materials[idx].ambient);
-    //     //_shaderProgram.setVec3("material.diffuse", materials[idx].diffuse);
-    //     // _shaderProgram.setVec3("material.specular", materials[idx].specular);
-    //     // _shaderProgram.setFloat("material.shininess", materials[idx].shininess);
-    //     // lightColor.x = sin(glfwGetTime() * 2.0f);
-    //     // lightColor.y = sin(glfwGetTime() * 0.7f);
-    //     // lightColor.z = sin(glfwGetTime() * 1.3f);
-    //     // glm::vec3 diffuseColor = lightColor   * glm::vec3(0.5f); 
-    //     // glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f); 
-    //     // _shaderProgram.setVec3("light.ambient", ambientColor);
-    //     // _shaderProgram.setVec3("light.diffuse", diffuseColor);
-    //     Entity currEntity;
-    //     currEntity.setTransfromPos(cubePositions[idx]);
-    //     _camera._model = currEntity.getModelMatrix();
-    //     _shaderProgram.setMat4("model", _camera._model);
-    //     glDrawArrays(GL_TRIANGLES, 0, 36);
-    // }
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(0.0f, 0.0f, -2.0f)); // translate it down so it's at the center of the scene
     model = glm::scale(model, glm::vec3(0.01f));	// it's a bit too big for our scene, so scale it down

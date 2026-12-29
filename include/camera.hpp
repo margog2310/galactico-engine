@@ -21,10 +21,8 @@ class Camera
         glm::vec3 _velocity = glm::vec3(0.0f);
         float _speed {2.5f};
         float _acceleration {5.0f};
-        float _deltaTime {0.0f};
         float _maxSpeed {8.0f};
         float _damping {4.0f}; // how quickly camera slows down
-        float _lastFrame {0.0f};
         float _lastX {400};
         float _lastY {300};
         float _yaw {-90.0f};
@@ -32,9 +30,11 @@ class Camera
         float _fov {45.0f};
         bool _firstMouse {true};
 
-        Camera() { _lastFrame = glfwGetTime(); };
+        Camera() {};
         glm::mat4 getViewMatrix();
-        void update(Shader &shaderProgram);
+        glm::mat4 getProjectionMatrix();
+        void processInput(GLFWwindow* win, float deltaTime);
+        void update(float deltaTime);
         void mouseCallback(double xpos, double ypos);
         void scrollCallback(double offsetX, double offsetY);
 } ;

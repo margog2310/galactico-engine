@@ -41,7 +41,8 @@ add_executable(Galactico
     source/graphics/textures/texture.cpp
     shaders/shader.cpp
     source/core/entity.cpp
-    source/core/scene.cpp) 
+    source/core/scene.cpp
+    source/core/resource_manager.cpp) 
 target_include_directories(Galactico
     PRIVATE
     ${PROJECT_SOURCE_DIR}/include

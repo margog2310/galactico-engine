@@ -24,6 +24,7 @@
 #include "model.hpp"
 #include "entity.hpp"
 #include "scene.hpp"
+#include "resource_manager.hpp"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -67,13 +68,12 @@ class Render
 
         Render() {};
         ~Render();
-        void initShaders();
+        void init(ResourceManager& resources);
         void generateBuffers();
         void generateTextures();
         void camera();
         void light(glm::vec3 position);
         void render();
-        void processInput(GLFWwindow *win);
 } ;
 
 // ---- INIT ---- //

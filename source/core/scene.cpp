@@ -29,3 +29,24 @@ void Scene::removeEntity(std::uint32_t id)
         }
     }
 }
+
+void Scene::init(ResourceManager& resources)
+{
+    Renderable renderable;
+
+    renderable.model = resources.loadModel(FileSystem::getPath("survival-guitar-backpack/obj.flx"));
+    renderable.shader = resources.loadShader("../shaders/vertex.shader", "../shaders/frag.shader");
+    _renderables.push_back(std::move(renderable));
+}
+
+void Scene::processInput(GLFWwindow* win, float deltaTime)
+{
+    _camera.processInput(win, deltaTime);
+}
+
+void Scene::update(float deltaTime)
+{
+    _camera.update(deltaTime);
+    for (const auto& entity : _entities)
+        entity->update(deltaTime);
+}
