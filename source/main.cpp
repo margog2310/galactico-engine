@@ -13,31 +13,35 @@ int main()
     std::cout << "Galactico is starting..." << std::endl;
     
     win = initWindow();
-    initGlad();
+    if (!win)
+        return -1;
+    if (initGlad() != 0)
+        return (cleanup(), -1);
     stbi_set_flip_vertically_on_load(true);
     
     ResourceManager resources;
     Render render;
     Scene scene("Main Scene");
-    float lastFrame = 0.0f;
     
     render.init(resources);
     render.generateTextures();
-    glfwSetWindowUserPointer(win, &render._camera); // associates camera obj w win ptr
     scene.init(resources);
+    glfwSetWindowUserPointer(win, &scene.getCamera()); // associates camera obj w win ptr
+    float lastFrame = 0.0f;
     while (!glfwWindowShouldClose(win))
     {
         float currentFrame = static_cast<float>(glfwGetTime());
         float deltaTime = currentFrame - lastFrame;
         lastFrame = currentFrame;
 
-        glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
-        scene.processInput(win);
+        scene.processInput(win, deltaTime);
         scene.update(deltaTime);
+        glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         scene.render(render);
         glfwSwapBuffers(win); // swap colour buffer
         glfwPollEvents(); // check if any events triggered
     }
+    render.shutdown();
     resources.unloadUnused();
     cleanup();
     return 0;

@@ -18,6 +18,12 @@ class Texture
 
         Texture() {};
         Texture(const char *texturePath, std::string type);
+        ~Texture() { if (_ID != 0) glDeleteTextures(1, &_ID); };
+        Texture(const Texture&) = delete;
+        Texture& operator=(const Texture&) = delete;
+        Texture(Texture&&) noexcept;
+        Texture& operator=(Texture&&) noexcept; 
+        
         int generateRegID();
 } ;
 

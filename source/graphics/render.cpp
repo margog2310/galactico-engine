@@ -320,8 +320,6 @@ void Render::render()
 
 Render::~Render()
 {
-    glDeleteProgram(_shaderProgram._ID);
-    glDeleteProgram(_lightShaderProgram._ID);
     glDeleteBuffers(1, &_VBO);
     glDeleteVertexArrays(1, &_VAO);
     glDeleteVertexArrays(1, &_lightVAO);

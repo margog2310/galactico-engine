@@ -27,6 +27,12 @@ class Model
     public:
         Model() {};
         Model(const char *path, bool gamma = false): gammaCorrection(gamma) { loadModel(path); };
+        ~Model() {};
+        Model(const Model&) = delete;
+        Model& operator=(const Model&) = delete;
+        Model(Model&&) noexcept;
+        Model& operator=(Model&&) noexcept; 
+        
         void draw(Shader &shader);
         unsigned int meshCount() const
         {

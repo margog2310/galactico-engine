@@ -19,6 +19,12 @@ class Shader
     
         Shader() {};
         Shader(const char* vertexPath, const char* fragmentPath);
+        ~Shader() { if (_ID != 0) glDeleteProgram(_ID); };
+        Shader(const Shader&) = delete;
+        Shader& operator=(const Shader&) = delete;
+        Shader(Shader&&) noexcept;
+        Shader& operator=(Shader&&) noexcept; 
+
         void use();
         void setBool(const std::string &name, bool value) const;  
         void setInt(const std::string &name, int value) const;   

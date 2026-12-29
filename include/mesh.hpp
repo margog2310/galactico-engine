@@ -34,8 +34,14 @@ class Mesh
         std::vector<unsigned int>    _indices;
         std::vector<Texture>    _textures;
 
-        Mesh() {};
+        Mesh();
         Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
+        ~Mesh() {};
+        Mesh(const Mesh&) = delete;
+        Mesh& operator=(const Mesh&) = delete;
+        Mesh(Mesh&&) noexcept;
+        Mesh& operator=(Mesh&&) noexcept; 
+        
         void draw(Shader &shader);
 } ;
 

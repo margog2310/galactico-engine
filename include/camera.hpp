@@ -12,14 +12,13 @@ class Shader;
 class Camera
 {
     public:
-        glm::mat4 _model = glm::mat4(1.0f);
-        glm::mat4 _view = glm::mat4(1.0f);
-        glm::mat4 _projection = glm::mat4(1.0f);
-        glm::vec3 _pos = glm::vec3(0.0f, 0.0f, 3.0f);
-        glm::vec3 _direction = glm::vec3(0.0f, 0.0f, -1.0f);
-        glm::vec3 _up = glm::vec3(0.0f, 1.0f, 0.0f);
-        glm::vec3 _velocity = glm::vec3(0.0f);
-        float _speed {2.5f};
+        glm::mat4 _view{1.0f};
+        glm::mat4 _projection{1.0f};
+        glm::vec3 _pos{0.0f, 0.0f, 3.0f};
+        glm::vec3 _direction{0.0f, 0.0f, -1.0f};
+        glm::vec3 _up{0.0f, 1.0f, 0.0f};
+        glm::vec3 _velocity{0.0f};
+
         float _acceleration {5.0f};
         float _maxSpeed {8.0f};
         float _damping {4.0f}; // how quickly camera slows down
@@ -30,9 +29,9 @@ class Camera
         float _fov {45.0f};
         bool _firstMouse {true};
 
-        Camera() {};
-        glm::mat4 getViewMatrix();
-        glm::mat4 getProjectionMatrix();
+        Camera() = default;
+        const glm::mat4& getViewMatrix() const;
+        const glm::mat4& getProjectionMatrix() const;
         void processInput(GLFWwindow* win, float deltaTime);
         void update(float deltaTime);
         void mouseCallback(double xpos, double ypos);
