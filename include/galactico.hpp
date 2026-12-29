@@ -17,6 +17,7 @@
 #include <GLFW/glfw3.h>
 #include "stb_image.h"
 #include "texture.hpp"
+#include "render.hpp"
 #include "light.hpp"
 #include "camera.hpp"
 #include "shader.hpp"
@@ -50,31 +51,6 @@ class FileSystem
             return (std::filesystem::current_path() / "../assets" / path).lexically_normal().string();
         }
 };
-class Render
-{
-    public:
-        unsigned int _VBO{0};
-        unsigned int _VAO{0};
-        unsigned int _EBO{0};
-        unsigned int _lightVAO{0};
-        Shader  _shaderProgram;
-        Shader  _lightShaderProgram;
-        Camera  _camera;
-        DirectionalLight   _dirLight;
-        PointLight   _pointLight;
-        SpotLight   _spotLight;
-        Model _model;
-        std::unordered_map<std::string, std::unique_ptr<Texture>> _textures;
-
-        Render() {};
-        ~Render();
-        void init(ResourceManager& resources);
-        void generateBuffers();
-        void generateTextures();
-        void camera();
-        void light(glm::vec3 position);
-        void render();
-} ;
 
 // ---- INIT ---- //
 GLFWwindow* initWindow();

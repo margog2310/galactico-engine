@@ -7,26 +7,28 @@
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
 
+class ResourceManager;
 class Shader;
 class Texture;
 class Mesh;
+struct MeshTexture;
 
 class Model
 {
     private:
-        std::vector<Mesh> _meshes;
-        std::vector<Texture> _textures_loaded;
+        ResourceManager* _resources;
         std::string _directory;
         bool gammaCorrection;
+        std::vector<Mesh> _meshes;
 
         void loadModel(std::string path);
         void processNode(aiNode *node, const aiScene *scene);
         Mesh processMesh(aiMesh *mesh, const aiScene *scene);
-        std::vector<Texture> loadMaterialTextures(aiMaterial *material, aiTextureType type, std::string typeName);
+        std::vector<MeshTexture> loadMaterialTextures(aiMaterial *material, aiTextureType type, const std::string& typeName);
 
     public:
         Model() {};
-        Model(const char *path, bool gamma = false): gammaCorrection(gamma) { loadModel(path); };
+        Model(ResourceManager& resources, const char *path, bool gamma = false): _resources(&resources), gammaCorrection(gamma) { loadModel(path); };
         ~Model() {};
         Model(const Model&) = delete;
         Model& operator=(const Model&) = delete;

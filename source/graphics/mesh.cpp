@@ -1,5 +1,40 @@
 #include "galactico.hpp"
 
+Mesh::Mesh(Mesh&& other) noexcept : _VAO(other._VAO),
+                                    _VBO(other._VBO),
+                                    _EBO(other._EBO),
+                                    _vertices(std::move(other._vertices)),
+                                    _indices(std::move(other._indices)),
+                                    _textures(std::move(other._textures))
+{
+    other._VAO = 0;
+    other._VBO = 0;
+    other._EBO = 0;
+}
+
+Mesh& Mesh::operator=(Mesh&& other) noexcept
+{
+    if (this != &other)
+    {
+        if (_VAO != 0)
+            glDeleteVertexArrays(1, &_VAO);
+        if (_VBO != 0)
+            glDeleteBuffers(1, &_VBO);
+        if (_EBO != 0)
+            glDeleteBuffers(1, &_EBO);
+        _VAO = other._VAO;
+        _VBO = other._VBO;
+        _EBO = other._EBO;
+        _vertices = std::move(other._vertices);
+        _indices = std::move(other._indices);
+        _textures = std::move(other._textures);
+        other._VAO = 0;
+        other._VBO = 0;
+        other._EBO = 0;
+    }
+    return *this;
+}
+
 void Mesh::setup()
 {
     glGenVertexArrays(1, &_VAO);
@@ -27,7 +62,7 @@ void Mesh::setup()
     glBindVertexArray(0);
 }
 
-Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures)
+Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<MeshTexture> textures)
 {
     _vertices = vertices;
     _indices = indices;
@@ -39,41 +74,17 @@ void Mesh::draw(Shader &shader)
 {
     if (_indices.empty() || _VAO == 0)
         return ;
-    // bool hasDiffuse = false;
-    // bool hasSpecular = false;
-    // bool hasEmission = false;
     shader.use();
-    // for (unsigned int idx {0}; idx < _textures.size(); ++idx)
-    // {
-    //     if (_textures[idx]._ID == 0)
-    //         continue ;
-    //     glActiveTexture(GL_TEXTURE0 + idx);
-    //     std::string name = _textures[idx]._type;
-    //     if (name == "texture_diffuse")
-    //     {
-    //         shader.setInt("material.diffuse", idx);
-    //         hasDiffuse = true;
-    //     }
-    //     else if (name == "texture_specular")
-    //     {
-    //         shader.setInt("material.specular", idx);
-    //         hasSpecular = true;
-    //     }
-    //     else if (name == "texture_emission")
-    //     {
-    //         shader.setInt("material.emission", idx);
-    //         hasEmission = true;
-    //     }
-    //     glBindTexture(GL_TEXTURE_2D, _textures[idx]._ID);
-    // }
     for (unsigned int idx = 0; idx < _textures.size(); ++idx)
     {
-        if (_textures[idx]._ID == 0)
+        const MeshTexture& meshTexture = _textures[idx];
+        const Texture* texture = meshTexture.texture.get();
+        if (!texture || texture->_ID == 0)
             continue;
 
         glActiveTexture(GL_TEXTURE0 + idx);
 
-        const std::string &type = _textures[idx]._type;
+        const std::string &type = meshTexture.type;
         if (type == "texture_albedo")
             shader.setInt("material.albedo", idx);
         else if (type == "texture_metallic")
@@ -85,7 +96,7 @@ void Mesh::draw(Shader &shader)
         else if (type == "texture_normal")
             shader.setInt("material.normal", idx);
 
-        glBindTexture(GL_TEXTURE_2D, _textures[idx]._ID);
+        glBindTexture(GL_TEXTURE_2D, texture->_ID);
     }
     // shader.setBool("material.hasDiffuse", hasDiffuse);
     // shader.setBool("material.hasSpecular", hasSpecular);
@@ -99,7 +110,10 @@ void Mesh::draw(Shader &shader)
 
 Mesh::~Mesh()
 {
-    glDeleteVertexArrays(1, &_VAO);
-    glDeleteBuffers(1, &_VBO);
-    glDeleteBuffers(1, &_EBO);
+    if (_VAO != 0)
+        glDeleteVertexArrays(1, &_VAO);
+    if (_VBO != 0)
+        glDeleteBuffers(1, &_VBO);
+    if (_EBO != 0)
+        glDeleteBuffers(1, &_EBO);
 }

@@ -32,16 +32,24 @@ void Scene::removeEntity(std::uint32_t id)
 
 void Scene::init(ResourceManager& resources)
 {
+    Entity* backpack = createEntity("Backpack");
     Renderable renderable;
 
-    renderable.model = resources.loadModel(FileSystem::getPath("survival-guitar-backpack/obj.flx"));
+    renderable.model = resources.loadModel(FileSystem::getPath("survival-guitar-backpack/obj.fbx"));
     renderable.shader = resources.loadShader("../shaders/vertex.shader", "../shaders/frag.shader");
-    _renderables.push_back(std::move(renderable));
+    backpack->setRenderable(std::move(renderable));
+    backpack->setTransformPos(glm::vec3(0.0f, 0.0f, -2.0f));
+    backpack->setTransformScale(glm::vec3(0.01f));
 }
 
 void Scene::processInput(GLFWwindow* win, float deltaTime)
 {
     _camera.processInput(win, deltaTime);
+}
+
+void Scene::render(Render& render)
+{
+    render.render(*this);
 }
 
 void Scene::update(float deltaTime)

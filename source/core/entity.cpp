@@ -21,3 +21,8 @@ glm::mat4 Entity::getModelMatrix() const
     model = glm::scale(model, _transform.scale);
     return model;
 }
+
+void Entity::update(float deltaTime)
+{
+    (void)deltaTime;
+}

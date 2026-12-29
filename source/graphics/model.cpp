@@ -1,33 +1,33 @@
 #include "galactico.hpp"
 #include <cctype>
 
-std::vector<Texture> Model::loadMaterialTextures(aiMaterial *material, aiTextureType type, std::string typeName)
+Model::Model(Model&& other) noexcept : _resources(other._resources),
+                                       _directory(other._directory),
+                                       gammaCorrection(other.gammaCorrection),
+                                       _meshes(std::move(_meshes)) {}
+
+Model& Model::operator=(Model&& other) noexcept
 {
-    std::vector<Texture> textures;
+    if (this != &other)
+    {
+        _resources = other._resources;
+        _directory = other._directory;
+        gammaCorrection = other.gammaCorrection;
+        _meshes = std::move(other._meshes);
+    }
+    return *this;
+}
+
+std::vector<MeshTexture> Model::loadMaterialTextures(aiMaterial *material, aiTextureType type, const std::string& typeName)
+{
+    std::vector<MeshTexture> textures;
     for (unsigned int idx {0}; idx < material->GetTextureCount(type); ++idx)
     {
         aiString str;
         material->GetTexture(type, idx, &str);
         const auto texturePath = (std::filesystem::path(_directory) / str.C_Str()).lexically_normal();
-        bool skip = false;
-        for (unsigned int i {0}; i < _textures_loaded.size(); ++i)
-        {
-            if (std::filesystem::path(_textures_loaded[i]._path).lexically_normal() == texturePath)
-            {
-                Texture loaded = _textures_loaded[i];
-                loaded._type = typeName;
-                textures.push_back(loaded);
-                skip = true;
-                break ;
-            }
-        }
-        if (!skip)
-        {
-            const std::string resolvedPath = texturePath.string();
-            Texture texture(resolvedPath.c_str(), typeName);
-            textures.push_back(texture);
-            _textures_loaded.push_back(texture);
-        }
+        auto texture = _resources->loadTexture(texturePath.string(), typeName);
+        textures.push_back(MeshTexture{std::move(texture), typeName});
     }
     return textures;
 }
@@ -36,7 +36,7 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene)
 {
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;
-    std::vector<Texture> textures;
+    std::vector<MeshTexture> textures;
     for (unsigned int idx {0}; idx < mesh->mNumVertices; ++idx)
     {
         Vertex vertex {};
@@ -105,27 +105,14 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene)
         if (candidates.size() == 1)
         {
             const auto &texturePath = candidates.front();
-            const auto loaded = std::find_if(_textures_loaded.begin(), _textures_loaded.end(),
-                [&texturePath](const Texture &texture)
-                {
-                    return std::filesystem::path(texture._path).lexically_normal() == texturePath;
-                });
-            if (loaded != _textures_loaded.end())
-            {
-                Texture texture = *loaded;
-                texture._type = typeName;
-                return std::vector<Texture>{texture};
-            }
-            const std::string resolvedPath = texturePath.string();
-            Texture texture(resolvedPath.c_str(), typeName);
-            _textures_loaded.push_back(texture);
+            auto texture = _resources->loadTexture(texturePath.string(), typeName);
             std::cout << "Using external " << typeName << " map: " << texturePath << '\n';
-            return std::vector<Texture>{texture};
+            return std::vector<MeshTexture>{MeshTexture{std::move(texture), typeName}};
         }
         else if (candidates.size() > 1)
             std::cerr << "Multiple external " << typeName << " maps found in "
                       << textureDirectory << '\n';
-        return std::vector<Texture>{};
+        return std::vector<MeshTexture>{};
     };
     if (albedo.empty())
         albedo = loadExternalMap({"_albedo", "_basecolor", "_base_color", "_diffuse"}, "texture_albedo");
